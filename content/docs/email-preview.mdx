@@ -159,6 +159,7 @@ See [Rewards Program](/docs/rewards).
 | **Testimonial Invite** | Customer | You send a testimonial invite link. | No |
 | **Verify Email** | Whoever is signing up | They create an account and need to confirm their email. | No |
 | **Reset Password** | Whoever asked | They use **Forgot password**. | No |
+| **Already Have an Account** | Whoever owns that email | Someone signs up with an email that already has a SimplePress account. Sent instead of **Verify Email**, at most once every 15 minutes. See [If They Already Have an Account](/docs/for-your-customers#if-they-already-have-an-account). | No |
 
 <Callout type="info" title="Not every email is on this page">
   A few other automatic emails don't have a button here: payment dispute alerts, payments paused, new review alerts, the two inventory item alerts, new form entries, donation notices, the confirmation a form visitor can get, team invitations, order status links, the campaigns you send and their test sends in Email Marketing, and the newsletter sign-up confirmation. You can't preview or reword them from this page. They are all listed in [Emails You Receive](#emails-you-receive) or in the customer emails guide.
@@ -198,7 +199,7 @@ Here is every automatic email that comes to **you** (or your team), in one place
 | **Weekly invoice digest** | Monday morning in your store's time zone. Skipped if there is nothing to report. | Owner Email | Yes: **Weekly summary every Monday morning** in your invoice settings (on by default) |
 | **Team invitation** | You invite someone to your team. The invitation is good for 14 days. | The person you invited. Replies go to your Owner Email. | No |
 | **Campaign test** | You click **Send test to myself** on a campaign in Email Marketing. | You (the signed-in user) | It only happens when you ask |
-| **Verify email and reset password** | You create an account or use **Forgot password**. | You | No |
+| **Verify email and reset password** | You create an account or use **Forgot password**. If you sign up again with an email that already has an account, you get **You already have a SimplePress account** instead. | You | No |
 
 <Callout type="info" title="Switching these off">
   Most of these have no off switch. The ones you can control are the two invoice emails, the stock alerts (by leaving the threshold blank), and the abandoned checkout email, which is for customers. See [Abandoned Checkout Emails](#abandoned-checkout-emails).

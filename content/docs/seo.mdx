@@ -65,7 +65,7 @@ Inside a group, each check shows a short note, such as "18 of 24 products" or "5
 
 - Some checks count more than others. A missing store description costs more than a missing favicon.
 - Checks that count items, like "products with a meta description", earn partial credit. Describing 18 of 24 products counts for most of the points.
-- Title and description checks earn half credit when you've written something but it's too short or too long.
+- Automatic wording earns full credit, the same as wording you wrote. Points come off only when a title or description is missing or too long, a description is too short or cut off, a page repeats your store description, or your store title is too short (a short title on any other page is fine).
 - Checks that don't apply are left out instead of counted against you. If Blog is switched off, or you have no published services, those checks disappear.
 
 The score is worked out fresh every time you open the page, so it always matches your store today.
@@ -93,8 +93,8 @@ The score is worked out fresh every time you open the page, so it always matches
 
 | Check | What it asks | Where to fix it |
 |---|---|---|
-| **Pages with a custom title** | A title for each page on the **Individual pages** tab. | **Individual pages** tab |
-| **Pages with a custom description** | A description for each of those pages. | **Individual pages** tab |
+| **Built-in pages with a good title** | A title that reads well for each built-in page. Automatic wording counts. | **Individual pages** tab |
+| **Built-in pages with a good description** | A description that reads well for each of those pages. Automatic wording counts, but a copy of your store description doesn't. | **Individual pages** tab |
 
 Only pages whose feature is on are counted. That includes the Donate page when **Donations** is turned on.
 
@@ -121,13 +121,13 @@ These checks help AI assistants and search engines answer questions about your b
 
 **Catalog coverage**
 
-For each of **Products**, **Collections**, **Services**, and **Pages** that is switched on and has at least one published item, three checks count how many published items have:
+For each of **Products**, **Collections**, **Services**, **Pages**, and **Blog posts** that is switched on and has at least one published item, three checks count how many published items have:
 
-- **a meta title**
-- **a meta description** (this one counts double, because without it Google writes its own snippet)
+- **a good search title** (named **Products with a good search title**, and the same for the others). Automatic wording counts.
+- **a good search description** (this one counts double, because without it Google writes its own snippet). Automatic wording counts.
 - **a shareable image**: the item's own share image, or its main photo or picture, which is used automatically
 
-Fix these on each item's **SEO** tab. See [The SEO Tab on Each Item](#the-seo-tab-on-each-item).
+To change any of these, use the item's **SEO** tab. See [The SEO Tab on Each Item](#the-seo-tab-on-each-item).
 
 **Image alt text**
 
@@ -150,9 +150,9 @@ This is the one to fill in first. Your store's wording is used on every page tha
 
 ### Your store's default wording
 
-- **Store title**: the title search engines show for your store. The counter goes out of 60 and suggests 50 to 60 characters. It counts the " | Name" that's added to the end, so you see the real length. Leave it blank to use your business name.
+- **Store title**: the title search engines show for your store. It fills in automatically from your business name. The counter goes out of 60 and suggests 50 to 60 characters. It counts the " | Name" that's added to the end, so you see the real length. A business name alone is usually short, so add what you sell: click **Customize** to edit it, or **Use automatic** to go back to your business name.
 - **Short name for page titles**: added to the end of every page title as "| Name". Shorten it if your business name is long. When it differs from your business name, Google is also told it as your store's alternate name. The counter suggests 15 to 30 characters, and an example below it shows what a page title will look like, such as "Shop | Bloom".
-- **Store description**: "the grey text under your link in search results." The counter goes out of 160 and suggests 150 to 160 characters.
+- **Store description**: "the grey text under your link in search results." There's no automatic store description, so a blank box means none is set. Write one. The counter goes out of 160 and suggests 150 to 160 characters. Built-in pages without their own description show this one.
 
 A page that has its own wording uses it instead of these. The two are never combined. To set wording for one page, click **Set it under Individual pages**.
 
@@ -174,18 +174,18 @@ It lists the built-in pages of your store that are switched on: **About**, **Con
 
 ![The Individual pages tab with the About row open and the other rows closed](/images/seo/seo-individual-pages-tab.png)
 
-Each row shows the page name, its address (such as `/shop`), and a badge:
+Each row shows the page name, its address (such as `/shop`), and a status label:
 
-- **Inheriting store defaults**: nothing written yet
-- **Title only** or **Description only**: one of the two written
-- **Title + description**: both written
+- **Automatic**: nothing written yet, so the page uses automatic wording
+- **Customized**: you've written your own title or description
+- **Needs attention**: the page has no title or no description at all
 
 Click a row to open it and fill in:
 
-- **Page title**: counts the " | Name" on the end, suggests 50 to 60 characters. Blank keeps the page's name.
-- **Page description**: suggests 150 to 160 characters. Blank uses your store description.
+- **Page title**: counts the " | Name" on the end, suggests 50 to 60 characters.
+- **Page description**: suggests 150 to 160 characters.
 
-The grey text in an empty box shows what the page uses today.
+A box you haven't written in shows **Automatic** and the wording the page uses today. Click **Customize** to copy that wording in and edit it. **Use automatic** clears your text and goes back to automatic. If a page shows your store description, the note under it says so: a description written for that page helps more than the same text on every page.
 
 Your own pages, products, collections, blog posts, and services aren't listed here. Each has its own SEO tab. See [The SEO Tab on Each Item](#the-seo-tab-on-each-item).
 
@@ -297,10 +297,21 @@ Products, collections, custom pages, blog posts, and services each have an **SEO
 
 - **Meta tags**:
   - **URL slug**: the end of the item's web address, such as `/shop/classic-white-t-shirt`.
-  - **Meta title**: counts up to 60 characters, including " | Name". Leave it blank to use the item's name.
-  - **Meta description**: aim for 150 to 160 characters; the field allows up to 200. Leave it blank to use the item's description.
-- **Open Graph image**: the picture used when this item is shared. Products, collections, services, and pages use their main photo or picture if you leave this empty, so you only need it for a different crop, such as a 1200×630 share card.
-- **Search result preview** and **Social media preview**: how the item might look in Google and when shared.
+  - **Meta title**: counts up to 60 characters, including " | Name". It fills in automatically from the item's name.
+  - **Meta description**: aim for 150 to 160 characters; the field allows up to 200. It fills in automatically, and the same **Customize** and **Use automatic** links work here.
+- **Open Graph image**: the picture used when this item is shared. The picture shared is the first of these that exists: your upload here, the item's own photo or picture, your store share image, or a generated logo card. You only need to upload one for a different crop, such as a 1200×630 share card.
+- **Search listing**: the title and description shown in Google. It's filled in automatically, and you can customize any part.
+- **Search preview**: how the item might look in Google. Its social preview shows the share image that's actually used.
+
+Each automatic box says where its text came from, such as **Automatic · from product name**. Once you customize a field, your text stays the same even when the item changes. Automatic text keeps up with the item.
+
+Where the automatic text comes from:
+
+- **Products**: the name, then the short description or, if there isn't one, the description cut to about 160 characters. The first photo is the share image.
+- **Services**: the name, the description cut to about 160 characters, and the service image.
+- **Collections**: the name, the description (or a line that starts with "Shop", the collection name, and your business name), and the collection image.
+- **Events**: the name, the short description cut to about 160 characters, and the cover image.
+- **Pages and blog posts**: the title, then the excerpt or the text from the page, and the cover image.
 
 For each kind of item, see [Products](/docs/products#the-seo-tab), [Collections](/docs/collections#seo), [Pages](/docs/pages-and-policies#seo-tab), [Blog](/docs/blog), and [Services](/docs/services#url-and-seo).
 
@@ -432,6 +443,9 @@ Google sometimes rewrites titles and descriptions to match a search better. It c
 
 **Should I turn off AI crawlers?**
 Most stores shouldn't. Leaving the switch on is how AI assistants learn about you and mention you in answers. Turn it off only if you don't want them reading your store.
+
+**I changed a product's name, but its search title didn't change.**
+If you customized the title or description, your text stays the same on purpose. Select **Use automatic** on its SEO tab to go back to wording that follows the item.
 
 **I changed my domain. Do I need to do anything?**
 Verify the new address with Google (and Bing, if you use it), because a code only works for the address you verified. Everything else updates automatically.

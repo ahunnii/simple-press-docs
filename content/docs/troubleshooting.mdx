@@ -33,6 +33,14 @@ The reCAPTCHA check didn't trust this attempt.
 New accounts have to verify their email first. The link lasts one hour.
 **Fix:** click the link in your verification email, or use **Resend**. See [Verifying your email](/docs/your-account-and-security#verifying-your-email).
 
+**I verified on my phone, but my computer still says Verify Email.**
+The computer's screen checks every few seconds and switches to **Email verified** on its own. If that page was closed or open for more than an hour, it won't update.
+**Fix:** just sign in on the computer with your email and password. Your email is already verified.
+
+**A customer signed up but never got the verification email.**
+If spam isn't the answer, they probably already have a SimplePress account with that address, maybe from another store. They got a **You already have a SimplePress account** email instead, with a **Sign in** button and a **Set a new password** link.
+**Fix:** ask them to sign in with their existing password or use that email's **Set a new password** link. See [If They Already Have an Account](/docs/for-your-customers#if-they-already-have-an-account).
+
 **A team invitation says it has expired, was already used, or was sent to a different email.**
 Invitations last 14 days, work once, and only for the invited email address.
 **Fix:** see [Team & Roles troubleshooting](/docs/team-and-roles#troubleshooting). Owners can resend expired invitations.
@@ -90,6 +98,22 @@ The email and order number they typed must match the order exactly: the email ad
 The order isn't paid yet, or it's disputed.
 **Fix:** if you've been paid another way, use **More options → Override status → Payment status → Paid**. See [Common questions](/docs/orders#common-questions).
 
+**My customer didn't get an automatic invoice reminder.**
+Check these in order:
+
+- **Was the invoice emailed?** Invoices marked as sent without emailing never get automatic reminders.
+- **Is it paused?** Open the invoice. If it says **Resume**, click it.
+- **Is the store setting off?** Check **Settings → Invoices → Reminders → Email customers automatic reminders**.
+- **Did another email go out in the last 24 hours?** A customer gets at most one reminder email in any 24 hours, counting the invoice email and reminders you sent yourself. The next one goes out on its own schedule.
+- **Has it already sent 3 overdue reminders?** Weekly reminders stop after 3. Use **Send reminder** if you want to nudge them again.
+- **Did you hit the email limit?** A store sends about 60 invoice emails an hour and 300 a day. Reminders count.
+
+**Fix:** see [Automatic reminders](/docs/invoices#automatic-reminders).
+
+**The order wasn't marked paid when its invoice was.**
+An order is only marked paid when its invoice is paid **in full** with recorded payments. Refunded, cancelled and already-paid orders, and in-person Square orders, are skipped.
+**Fix:** mark the order paid yourself with **Mark as paid** or **More options → Override status → Payment status → Paid**. See [Billing an order with an invoice](/docs/orders#billing-an-order-with-an-invoice).
+
 **My Dashboard numbers don't match Stripe.**
 They're counted differently and on different schedules. See [Dashboard troubleshooting](/docs/dashboard#troubleshooting).
 
@@ -133,7 +157,7 @@ Maintenance Mode is on.
 **Fix:** go to **Settings → Maintenance mode**, switch it off, and click **Save changes**. See [Turn it off](/docs/maintenance-mode#turn-it-off). If your admin shows a maintenance screen too, SimplePress itself is being updated. Wait a little and try again.
 
 **My custom domain is stuck on Pending DNS, or shows an error after going Active.**
-**Fix:** check your DNS records and click **Verify DNS** again. After **Active**, the padlock certificate takes a short while. See [Verify your domain](/docs/domain#verify-your-domain) and [The badges](/docs/domain#the-badges).
+**Fix:** check your DNS records and click **Verify DNS** again. Once it shows **Switching on soon**, the SimplePress team switches the domain on. After **Active**, the padlock certificate takes a short while. See [Verify your domain](/docs/domain#verify-your-domain) and [The badges](/docs/domain#the-badges). If you bought your domain from Namecheap, the [Namecheap guide](/docs/domain-guides/namecheap) shows the records with pictures.
 
 **I switched templates and my words and photos are gone.**
 Site Editor content is saved separately for each template. It isn't deleted.
@@ -176,6 +200,22 @@ When a scheduled campaign comes due, SimplePress checks it again. If your busine
 SimplePress hit a hiccup at the scheduled time and will try again at the next check, about every 15 minutes. The campaign stays **Scheduled**.
 **Fix:** nothing to do. If it later shows a red **Failed** box instead, follow the steps above, or email [help@generativejustice.org](mailto:help@generativejustice.org) if it keeps happening.
 
+**New subscribers don't get my welcome email.**
+It only sends once, right after someone confirms a sign-up from your website form or sign-up page. It isn't sent for checkout or account sign-ups, or to people who resubscribe.
+**Fix:** open **Email Marketing → Welcome email** and check that the switch is on. Add a full business address in **Settings → General**. Replace any text in [brackets] and any sample photo, or the switch won't turn on. See [Welcome email](/docs/email-marketing#welcome-email).
+
+**My sign-up page shows "page not found".**
+The `/newsletter` page only exists while Email Marketing is on.
+**Fix:** turn on **Email Marketing** in **Settings → Features**. See [Sign-up page](/docs/email-marketing#sign-up-page).
+
+**I can't send my Announcement campaign.**
+The starter comes with a sample photo, and sending is blocked until you replace it.
+**Fix:** replace the photo with your own, or remove it. See [Starting points](/docs/email-marketing#starting-points).
+
+**"Too many test emails."**
+Tests are limited each hour, and each address you send to counts as one.
+**Fix:** wait a while and try again. See [Sending a Test First](/docs/email-marketing#sending-a-test-first).
+
 **The campaign page says my email still has placeholder text in [brackets].**
 The subject, preview text or message still has text in square brackets, such as text left from a starting point. The note doesn't stop you from sending.
 **Fix:** replace each bracketed part with your own words, then send yourself a test. See [Starting points](/docs/email-marketing#starting-points).
@@ -194,6 +234,10 @@ It needs another feature that's off. The badge next to it, such as "Requires Pro
 **I signed in and landed on the Setup Guide instead of the Dashboard.**
 A **Required** step on your Setup Guide is still open. See [Dashboard troubleshooting](/docs/dashboard#troubleshooting).
 
+**I connected Stripe, Square, QuickBooks or Shippo and got "Invalid or expired state parameter".**
+You opened the provider's approval link in a different browser or device, or started a second connect in another tab, which cancels the first.
+**Fix:** click **Connect** again from the same browser, and finish the approval there. See [Connecting Stripe](/docs/payments-and-payouts#connecting-stripe).
+
 **Command + Enter didn't save my form.**
 It only works on some forms, and not while your cursor is in a rich-text box or a pop-up is open. See [Keyboard Shortcuts](/docs/admin-basics#keyboard-shortcuts).
 
@@ -209,7 +253,7 @@ It only works on some forms, and not while your cursor is in a rich-text box or 
 | [Email Previews](/docs/email-preview#troubleshooting-and-faq) | Wording changes that didn't stick, missing logos |
 | [Embeds](/docs/embeds#when-an-embed-shows-up-blank) | Blank embeds and addresses you can't embed |
 | [Custom Domain](/docs/domain#frequently-asked-questions) | How long DNS takes, and your old address |
-| [Invoices](/docs/invoices#troubleshooting) | QuickBooks connection and sync problems |
+| [Invoices](/docs/invoices#troubleshooting) | QuickBooks connection and sync problems, and resetting an invoice link |
 
 ---
 

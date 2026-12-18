@@ -13,11 +13,17 @@ Products is on by default and can be switched off in **Settings → Features**. 
 
 ---
 
+## Digital products
+
+Not everything you sell needs to ship. If your store has **Digital products** turned on, a **Product type** card at the top of the product form lets you choose **Digital product**. Buyers then get a file, a private link, a code, or something you deliver yourself, right after they pay. See [Digital products](/docs/digital-products).
+
+---
+
 ## The Products list
 
 Go to **Products** in your admin sidebar (under **Catalog**) to see your whole catalog.
 
-![The Products page with the search box, Filters button, Export products (CSV) and Add product buttons, and a table of products with photos, prices, variant counts, and Published or Draft badges](/images/products/products-list.png)
+**Photo:** The Products page with the search box, Filters button, Export CSV and Import CSV buttons, and Add product, plus a table of products with photos, prices, variant counts, and Published or Draft badges.
 
 Each row shows:
 
@@ -332,8 +338,8 @@ The SEO tab controls how the product shows up in Google and when someone shares 
 ### Meta Tags
 
 - **URL slug** — the end of the product's address. The slug `blue-mug` gives you `/shop/blue-mug`. Each slug must be unique in your store.
-- **Meta title** — the title in search results and browser tabs. The counter counts your business name too, so aim for 60 characters or fewer in total. Leave it blank to use the product name.
-- **Meta description** — the summary in search results. Aim for 150–160 characters; the field allows up to 200. Leave it blank to use the product description.
+- **Meta title** — the title in search results and browser tabs. It fills in automatically from the product name. The counter counts your business name too, so aim for 60 characters or fewer in total. Select **Customize** to write your own, or **Use automatic** to go back.
+- **Meta description** — the summary in search results. It fills in automatically from the short description, or from the product description cut to about 160 characters. Aim for 150–160 characters; the field allows up to 200. Select **Customize** to write your own, or **Use automatic** to go back.
 
 ### Open Graph Image
 
@@ -383,46 +389,108 @@ If the product is used as a choice in another product's [options](/docs/product-
 
 ---
 
-## Exporting products (CSV)
+## Import and export (CSV)
+
+Owners and Managers can export your catalog to a spreadsheet, edit it, and import it back. There's no switch to turn on. Both buttons sit at the top of the Products list, beside **Add product**. Staff can't open Products.
+
+**Photo:** The Products list with the **Export CSV** and **Import CSV** buttons at the top, beside **Add product**.
+
+### Exporting to CSV
+
+1. Click **Export CSV**. Your browser downloads a file named `products-YYYY-MM-DD.csv`, with today's date.
+2. Open it in a spreadsheet to edit.
+
+The file has these columns:
+
+- **Product ID** and **Variant ID** tell the import which product or variant a row is for.
+- **Title**, **Option names**, **Variant**, and **SKU**
+- **Price** is what customers pay, and **Compare-at price** is the crossed-out price during a sale.
+- **Stock** is what you can change. **Stock when exported** is read-only, for reference.
+- **Status**, **Collections**, and **Description**
+- **Photo URLs**
+
+**Option names** lists a product's options, like `Size / Color`. It's filled in on the product row of a product with variants.
+
+Each simple product is one row. A product with variants has one product row, with its title, option names, status, collections and description, followed by one row for each variant, with its price, SKU and stock.
+
+### Importing from a CSV
+
+1. Click **Import CSV** and choose your file.
+2. Read the preview. It lists every change as "from → to", the rows that will be skipped and why, and any warnings. Changes are split into **New** and **Changes to existing products**. If the list is long, click **Download the full list** to save every change, skipped row and warning as a spreadsheet.
+3. If the **Check before you apply** box appears, read it. It calls out risky changes: products going to Draft, products leaving a collection, and prices that change by a lot. Check the decimal point on any price change.
+4. Press the apply button. Nothing is saved until you do.
+5. Read the summary when it finishes. To keep a way back, click **Download your products as they were before this import**. Importing that file puts titles, prices, status, descriptions and collections back. It doesn't undo stock changes, new products or variants, or added photos.
+
+**Photo:** The Import CSV dialog, showing the preview with changes, skipped rows and warnings.
+
+Need a starting point? Click **Download a blank template** in the import dialog.
+
+### Adding sizes and colors
+
+You can add variants, like sizes and colors, by CSV. Two layouts work.
+
+**Layout 1: a product row, then one row per variant.** Fill in the product row with its Title, Price, Option names, Status, Collections, Description and Photo URLs. Under it, add one row per variant. Leave **Title** blank, and type the value in **Variant**, like `Small`. Each variant row can also have its own Price, SKU and Stock. The variant's Price is optional. If it's blank, the variant uses the product's price.
+
+| Title | Price | Option names | Variant | SKU | Stock |
+|---|---|---|---|---|---|
+| Classic T-Shirt | 25 | Size | | | |
+| | | | Small | TS-S | 10 |
+| | | | Medium | TS-M | 8 |
+
+The table shows only the columns you need. Leave the others blank.
+
+**Layout 2: the Title on every row.** Repeat the **Title** on each row, and give each row its own **Variant** value.
+
+A few rules for variants:
+
+- With two or more options, write the values in **Variant** separated by `/`, in the same order as **Option names**. For example, `Small / Red` for `Size / Color`.
+- If a value has its own slash, put spaces around the slash that separates the values: `S/M / Red`. With one option, the whole cell is the value, so `S/M` is fine.
+- To add a new size to an existing product, add a row under it, or a row with its Product ID, with the new **Variant** value.
+- Import can't change the **Option names** of an existing product. Change them in the product form.
+- A product that has no variants yet needs its first variants set up in the product form.
+- A product can have up to 100 variants.
+- For a product with variants, put **Stock** and **SKU** on the variant rows, not the product row.
+
+### How the import reads your file
+
+- **Blank cells are left as they are.** Only the cells you fill in change.
+- **The preview shows which columns it read,** like `Qty → Stock`, and which ones it ignored.
+- **A column named just ID** that doesn't match any product in your store (for example, one from another system) is ignored. The preview says so.
+- **To end a sale,** type `0` in **Compare-at price**.
+- **To remove a product from every collection,** type `none` in **Collections**. To add it to more than one, separate the names with `;`. A name that doesn't exist yet creates a new hidden collection. **Collections** lists all of a product's collections, so leaving one out removes the product from it.
+- **Status** is `Published` or `Draft`.
+- **Photo URLs** are separated with `;`. Each photo is copied into your store.
+- **Stock you didn't change is left alone,** even if you sold items after exporting. Products whose stock comes from an [inventory item](/docs/inventory-management) can't have their stock changed here.
+- **Deleting a row doesn't delete the product.** Delete products from the Products list.
+- **A row with no Product ID is a new product.** It needs a Title and a Price. It's a Draft unless Status says `Published`.
+- **A row with no Product ID that matches an existing product by name updates that product.** The preview tells you so.
+- **A new product whose name is very close to an existing one** asks "did you mean…?" before it's created. Check it before you apply.
+- **Re-importing the same file changes nothing.**
+
+After you import new products, click **Download updated CSV**. The new rows get their IDs, so the next import updates them instead of creating them again.
 
 <Callout type="info">
-Export is only available to the store **Owner**. It's also off by default. To turn it on, go to **Settings → Features** and switch on **Products CSV export**.
+**Tips for Excel:** save the file as **CSV UTF-8**. Excel can drop leading zeros from SKUs, so `007` becomes `7`. The preview refuses those rows instead of changing the SKU.
 </Callout>
 
-With the switch on, an **Export products (CSV)** button appears at the top of the Products list.
+### Files from Shopify or WooCommerce
 
-![The Export products page with a search box, a Published only checkbox, a list of products with checkboxes, and the Export button](/images/products/export-products.png)
+You can import a product export from Shopify or WooCommerce. The preview recognizes the file and explains what it read.
 
-1. Click **Export products (CSV)**.
-2. Use the search box to find products. Tick **Published only** to hide drafts.
-3. Tick the products you want. The export button appears once you've ticked at least one.
-4. Click **Export N Product(s)**.
+**From Shopify:**
 
-The file is a WooCommerce-format CSV, so other stores can read it. A product with variants is written as one row for the product plus one row for each variant.
+- These are read: **Variant SKU**, **Variant Price**, **Variant Compare At Price**, **Variant Inventory Qty**, **Image Src**, **Option1 Value**, **Option2 Value** and **Option3 Value**.
+- Rows are grouped by **Handle**. A product's first row (with its Title) can be followed by its other rows anywhere in the file, even with other products in between.
+- Extra image rows (a Handle and an **Image Src** only) become photos on that product. Photos are only added to a product with no photos yet.
+- A new product's web address uses its Shopify Handle when that address is free, so old links stay recognizable.
+- **Body (HTML)** isn't read. Put plain-text descriptions in a **Description** column instead.
+- Sizes, colors and other options from **Option1** to **Option3** are combined automatically into each variant, like `Small / Red`.
 
-- **Prices** — a product or variant on sale is written with its compare-at price as the WooCommerce "Regular price" and its price as the "Sale price". Products that aren't on sale only have a regular price.
-- **Weight** — written in grams, converted from the pounds or kilograms you entered.
+**From WooCommerce:**
 
-If the SimplePress team imports the file back into a store (see below), the sale prices and weights come back too. Weights come back in kilograms, so a product saved as 2 lb returns as about 0.91 kg.
-
----
-
-## Importing from another store
-
-Moving from WooCommerce? The SimplePress team runs the import for you. Email **help@generativejustice.org** and attach your WooCommerce product export (CSV). We'll bring your catalog over, so there is no import tool for you to learn.
-
-Here's what carries over:
-
-- **Prices** — if a product has a sale price, the sale price becomes the selling price and the regular price becomes the compare-at price. Otherwise the regular price is the selling price.
-- **Variants** — variable products come over with their options and variants.
-- **Weight** — the WooCommerce weight in grams is saved in kilograms.
-- **Stock** — quantities come over for products that track stock.
-- **Photos** — each photo is copied into your SimplePress storage. A photo that can't be downloaded is skipped.
-- **Categories** — each category becomes a [collection](/docs/collections).
-
-**Tags and the short description are not kept.** Check your products after the import, then add photos or fix details as needed.
-
-After an import, an **Import history** button appears at the top of your Products list. It shows each import that was run for your store and how it went. You can view it, but you can't run imports yourself.
+- **Sale price** is read. When a product has one, it becomes the **Price** and the regular price becomes the crossed-out **Compare-at price**. A blank Sale price leaves the price as it is and doesn't end an existing sale.
+- The **Categories** column is read as Collections. Commas between categories are read, and for `Parent > Child` only the last level (`Child`) is used.
+- **Status** `1` reads as Published, and `0` reads as Draft.
 
 ---
 
@@ -452,7 +520,7 @@ Draft and coming soon products are also refused at checkout, even if a customer 
 
 ## Who can manage products
 
-Owners and Managers can create, edit, duplicate, publish, and delete products. Only Owners can delete several at once, and only Owners can export. Staff can't open Products. See [Team and Roles](/docs/team-and-roles) for the full list.
+Owners and Managers can create, edit, duplicate, publish, delete, and import or export products. Only Owners can delete several at once. Staff can't open Products. See [Team and Roles](/docs/team-and-roles) for the full list.
 
 ---
 
@@ -468,8 +536,7 @@ Owners and Managers can create, edit, duplicate, publish, and delete products. O
 - Duplicate a product as a starting point
 - Group products into collections, and set SEO titles and descriptions for each
 - Track stock, allow backorders, and get low-stock emails
-- Export your catalog as a WooCommerce-format CSV (Owner only, once the switch is on)
-- Have the SimplePress team import a WooCommerce catalog
+- Export your catalog to a CSV, edit it, and import the changes back, with a preview before anything is saved
 
 **You cannot:**
 

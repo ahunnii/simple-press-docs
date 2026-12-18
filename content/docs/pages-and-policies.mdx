@@ -89,9 +89,9 @@ The SEO tab has four cards:
 
 - **Meta tags**:
   - **URL slug** _(required)_: the page's address, such as `our-story` for `yourstore.com/our-story`.
-  - **Meta title**: shown in browser tabs and search results. Your brand name is added after it (" | brand"), and the character counter includes that. Falls back to the page title if blank.
-  - **Meta description**: the snippet shown in search results. Falls back to the short description if blank.
-- **Open Graph image**: the picture used when the page is shared on social media.
+  - **Meta title**: shown in browser tabs and search results. Your brand name is added after it (" | brand"), and the character counter includes that. It fills in automatically from the page title. Select **Customize** to write your own, or **Use automatic** to go back.
+  - **Meta description**: the snippet shown in search results. It fills in automatically from the short description, or from the page text if there isn't one. Select **Customize** to write your own, or **Use automatic** to go back.
+- **Open Graph image**: the picture used when the page is shared on social media. If you leave it empty, the page's cover image is used.
 - **Search result preview**: what the page may look like on Google.
 - **Social media preview**: what it may look like when shared.
 
@@ -190,11 +190,15 @@ The Privacy tab checks your saved Privacy Policy against the tools you've turned
 
 - **You don't have a Privacy Policy yet**: your store uses tools that collect visitor data (Google Analytics, the Meta Pixel, or the chat assistant), but there's no Privacy Policy with content. If the cookie banner is showing, it has no privacy link until you create one.
 - **Your Privacy Policy is hidden**: the policy is saved but not published, so visitors can't read it. Publish it (see [Hiding or Removing a Policy](#hiding-or-removing-a-policy)) and the cookie banner gets its privacy link back.
-- **Your Privacy Policy needs an update**: the text doesn't match your tools. The notice lists what's off, in plain sentences like "It doesn't mention Google Analytics yet", "It uses older wording for Meta Pixel", or "It still describes Umami analytics, which is turned off". The tools it checks are Umami analytics, Google Analytics, Meta Pixel, server-side purchase tracking, and the chat assistant.
+- **Your Privacy Policy needs an update**: the text doesn't match your tools. The notice lists what's off, in plain sentences like "It doesn't mention Google Analytics yet", "It uses older wording for Meta Pixel", or "It still describes Umami analytics, which is turned off". The tools it checks are Umami analytics, Google Analytics, Meta Pixel, server-side purchase tracking, the chat assistant, and text messaging (see [Text messaging](/docs/integrations#text-messaging)). It also checks outside form and booking providers you use, such as a Donorbox donation form or a Vagaro, Calendly, Acuity or Square booking page, and says if your policy doesn't name them.
 
-When wording is the problem, an **Insert updated sections** button appears. It replaces the Cookies, Analytics, Chat Assistant, How We Share, Your Privacy Choices, and Your Privacy Rights sections with updated wording and removes text about tools you've turned off. Any custom edits in those sections are replaced, so review before you click **Save content**. If you've written your own wording for a tool, the check may still say it's missing, since it looks for the phrases the template uses.
+When wording is the problem, an **Insert updated sections** button appears. It replaces the Cookies, Analytics, Chat Assistant, Forms and Booking Providers, Text Messaging (SMS), How We Share, Your Privacy Choices, and Your Privacy Rights sections with updated wording and removes text about tools you've turned off. Any custom edits in those sections are replaced, so review before you click **Save content**. If you've written your own wording for a tool, the check may still say it's missing, since it looks for the phrases the template uses.
 
 ![The Privacy tab with the Your Privacy Policy needs an update notice, saying it doesn't mention Umami analytics yet, and the Insert updated sections button](/images/pages-and-policies/privacy-update-notice.png)
+
+### Terms of Service Warnings
+
+If you text customers (turned on in [Text messaging](/docs/integrations#text-messaging)), the Terms tab checks for a **Text Messaging Program** section. It says when the section is missing, is missing wording carriers look for, or is still there after you turned texting off. Its **Insert updated sections** button adds, updates or removes only that section. The rest of your Terms stay as they are.
 
 ### Using a Template
 

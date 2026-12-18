@@ -12,7 +12,7 @@ Every person on your team gets one of three roles:
 | Role        | Best for                                   | In one sentence                                                                                  |
 | ----------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | **Owner**   | You, and any co-owner you fully trust      | Full access, including managing the team, payments, and store settings.                          |
-| **Manager** | A trusted person who runs the day-to-day   | Everything an Owner can do except managing the team, downloading your site, products export, and a few "can't be undone" bulk actions. |
+| **Manager** | A trusted person who runs the day-to-day   | Everything an Owner can do except managing the team, downloading your site, and a few "can't be undone" bulk actions. |
 | **Staff**   | Someone who packs orders or counts stock   | Fulfillment only: orders, customers, and inventory counts and check-outs.                        |
 
 Roles take effect immediately. If you change someone's role or remove them, their access changes the next time they click anything in the admin.
@@ -47,10 +47,13 @@ Find your own role in this table to see what you'll have access to, or use it to
 | **Email Marketing**                                                                   | Yes   | Yes     | No                              |
 | **Finances and Analytics**                                                            | Yes   | Yes     | No                              |
 | **Connecting or disconnecting Stripe**                                                | Yes   | No      | No                              |
-| **Settings**: General, Shipping, Domain, Features, Payments (except connecting Stripe, above), Integrations, Maintenance Mode, Customer emails, and the Donations, Invoices and Rewards tabs (when those features are on) | Yes | Yes | No |
+| **Connecting or disconnecting QuickBooks**                                            | Yes   | No      | No                              |
+| **Changing your payment details** (bank, Zelle, Venmo, Cash App and other "Other ways to pay")   | Yes   | No      | No                              |
+| **Settings**: General, Shipping, Features, Payments (except connecting Stripe, above), Integrations, Maintenance Mode, Customer emails, and the Donations, Invoices and Rewards tabs (when those features are on) | Yes | Yes | No |
+| **Custom domain**: add, verify or remove (Managers can see it)                       | Yes   | No      | No                              |
 | **Get Found Online**: SEO & Meta and Redirects                                        | Yes   | Yes     | No                              |
 | **Data & export**: Download your site                                                 | Yes   | No      | No                              |
-| **Products CSV export**: switch it on in Features, and export products               | Yes   | No      | No                              |
+| **Products**: Export CSV and Import CSV on the Products page                          | Yes   | Yes     | No                              |
 | **Team**: see who's on the team                                                       | Yes   | Yes (view only) | No                      |
 | **Team**: invite, change roles, remove people, revoke invitations                     | Yes   | No      | No                              |
 | **Your own account** (name, photo, password, signed-in devices)                       | Yes   | Yes     | Yes                             |
@@ -62,8 +65,10 @@ A few notes on this table:
 - **Staff can see order totals** (subtotal, tax, shipping, discounts, and total) because they need them for packing slips. They can't see the internal note on an order, and they can't see Stripe payment details.
 - **Staff can't see private notes on customers or what items cost you.**
 - **Deleting one thing is different from deleting many.** A Manager can delete a single product, page, discount, and so on. Bulk delete, and deleting form entries or quote requests, are Owner-only because they can't be undone.
+- **QuickBooks and payment details are Owner-only too.** Managers see the QuickBooks card and the **Other ways to pay** list read-only. They can still pick which saved methods appear on an invoice, send invoices and record payments.
 - **Stripe connection is Owner-only.** Managers can see whether Stripe is connected and change the automatic tax switch, but only an Owner can connect or disconnect the account.
-- **Exporting products is Owner-only.** The **Products CSV export** switch under **Settings → Features** and the export itself both need an Owner. A Manager who tries the switch sees "Only the store owner can turn Products CSV export on or off."
+- **The owner email and tracking IDs are Owner-only.** Managers can see the owner email under **Settings → General** and the Google Analytics and Meta Pixel settings under **Settings → Integrations**, but only an Owner can change them.
+- **Importing and exporting products is open to Owners and Managers.** Both see **Export CSV** and **Import CSV** on the Products page. There's no switch to turn on.
 
 ![The admin sidebar as a Staff member sees it, with only Orders, Customers, Inventory and Get Help](/images/team-and-roles/staff-sidebar.png)
 
@@ -282,7 +287,7 @@ You're a Manager. Only Owners can invite people or change roles. Ask an Owner to
 | Remove or demote the last Owner                                 | No. Promote someone else to Owner first                      |
 | Create custom roles or fine-tune individual permissions         | No. The three roles are fixed                                |
 | Give Staff access to products, settings, or the dashboard       | No. Use Manager instead                                      |
-| Limit a Manager so they can't change settings or payments       | No. Managers have full access except team management, bulk delete, Data & Export, and Products CSV export |
+| Limit a Manager so they can't change settings or payments       | No. Managers have full access except team management, bulk delete, and Data & Export |
 | Change the email address on an invitation                       | No. Revoke it and invite the correct address                 |
 | Change a teammate's sign-in email                               | No. They can ask the SimplePress team at help@generativejustice.org |
 | Set a team size limit or pay per seat                           | Not applicable. There's no limit and no extra cost           |

@@ -1,0 +1,453 @@
+---
+title: Digital Products
+description: Sell files, private links, license codes, or work you make to order. Set up what buyers get, control how long they have it, and manage access from each order.
+---
+
+## Overview
+
+A digital product has nothing to ship. The buyer pays, then gets their item online: a file to download, a private link to open, a code, or something you make and send yourself. Buyers get a private download link by email, on the order confirmation page, in their account, and from order lookup.
+
+You choose what each digital product delivers. There are three choices:
+
+| Choice | What buyers get |
+| ------ | --------------- |
+| **Files & links** | Files you upload (up to 500 MB each) and private links you add. Buyers download the files or open the links from their order. |
+| **Codes or license keys** | One unused code from a list you keep. The list also sets your stock. |
+| **I'll deliver it myself** | Something you finish after the order. You upload the finished file to the order, or mark it as sent another way. |
+
+This page covers:
+
+- turning the feature on;
+- setting up each type;
+- access settings (download limit and time limit);
+- what buyers see;
+- managing an order's access;
+- refunds and disputes;
+- selling without Stripe, with **Pay another way**;
+- limits; and
+- common questions.
+
+<Callout type="info" title="A SimplePress admin turns this on for your store">
+
+**Digital products** is off by default, and you can't switch it on yourself. Ask us to turn it on. Once it's on, a **Product type** card appears when you add or edit a product. It needs **Products** and **Cart** to be on as well. See [Feature flags](/docs/feature-flags).
+
+Turning it off later stops you from selling new digital products. It never takes away what a buyer has already paid for. Their links, downloads and codes keep working.
+
+</Callout>
+
+---
+
+## Set up a digital product
+
+1. Go to **Products** and click **Add product**, or open a product you already have. See [Products](/docs/products).
+2. In the **Product type** card, choose **Digital product**. The card says "Digital products have nothing to ship."
+3. Fill in the name, description, price and photos as you would for any product. The price must be above $0. Free downloads aren't supported yet. If you save a digital product or a variant at $0, you'll see "Digital items need a price above $0."
+4. In the **What do buyers get?** card, choose a **Delivery** option. The three options are described below.
+5. Click **Save**. Files, links and codes can be added once the product is saved.
+
+**Photo:** The Product type card with Physical product and Digital product options, above the What do buyers get? card showing three Delivery options.
+
+Choosing **Digital product** also does this for you:
+
+- The **Weight & dimensions** card is hidden, because nothing ships.
+- **Final sale — no returns** is ticked. You can untick it.
+- Stock tracking is turned off. Code products turn it back on, because the code list is the stock.
+- The subscription card is hidden. Digital products can't be subscriptions.
+
+<Callout type="warn" title="You can't change a product's type once it has orders">
+
+After anyone has ordered a product, its **Product type** is locked. To sell something different, add a new product.
+
+</Callout>
+
+### Files & links
+
+Use this when buyers should download files or open a web page.
+
+1. Under **Delivery**, choose **Files & links**.
+2. Save the product.
+3. In the **Files & links** card, click **Add files** to upload from your computer. You can pick several at once.
+4. To add a web address instead, click **Add link**. Give it a **Name** and paste the **Link**. It must start with `https://`.
+5. Click **Save** on the product if you changed anything else.
+
+**Photo:** The Files & links card with two uploaded files and one link, each with a name box, Replace file or Edit link, Hide from new buyers, and Delete for everyone buttons, and an "x MB of 5 GB used" line.
+
+Files can be PDF, eBook, ZIP, audio, video, images, Word, Excel, PowerPoint, text and CSV. Each file can be up to 500 MB. The card shows how much of your 5 GB of storage you have used.
+
+For each file or link you can:
+
+- change **Name buyers see**, which is what shows on their downloads page;
+- drag the grip, or use the up and down arrows, to change the order;
+- click **Replace file** (or **Edit link**) to swap in a new version. Every buyer, including people who already bought, gets the new version the next time they open their downloads. Their page shows an **Updated** label on it. Buyers who can still download the file get an email about it, unless you untick **Email buyers when replaced** (next to that file's **Replace file** button) before you replace it. People whose access has ended, run out of downloads, or whose order was refunded or cancelled are not emailed;
+- click **Hide from new buyers** to stop offering it to new orders while people who already bought keep it. **Show again** puts it back; or
+- click **Delete for everyone** to remove it. People who already bought **lose access**, and this can't be undone.
+
+Check that you uploaded the right file. Each file has a **Download** button in this card. Your own downloads don't count toward the buyer's download limit, and staff accounts can't use the button.
+
+Buyers never see where a file is stored. For a link, they don't see the address until they open it from their downloads page. After that, they have the address and could pass it on. If that matters, use the link service's own sharing settings, such as Google Drive's or Dropbox's.
+
+#### Different files for each variant
+
+If the product has variants, each variant has an **Includes** choice once the product is saved:
+
+- **All files** gives that variant everything.
+- **Choose files** lets you tick which files that variant includes. Add your files first, then tick them.
+
+This is useful for something like a "Basic" and a "Complete" bundle sold as two variants.
+
+### Codes or license keys
+
+Use this for gift cards, software keys, or anything where each buyer gets their own unique code.
+
+1. Under **Delivery**, choose **Codes or license keys**.
+2. Optionally fill in **How to use the code (optional)**, for example "Redeem it at example.com/redeem." Buyers see it with their code, in the email and on their downloads page.
+3. Save the product.
+4. In the **Codes** card, type or paste your codes into **Add codes**, one per line, then click **Add codes**. You can add up to a set number at a time, and the box says what that number is. Or click **Upload CSV/TXT** to add a file of codes.
+
+**Photo:** The Codes card with the line "12 unused · 3 sold · 0 voided", the Add codes box, and a list of codes with a Show filter.
+
+Good to know:
+
+- **Duplicates are skipped.** A code already in the list isn't added twice. A message tells you how many were skipped.
+- **Your codes are your stock.** The card shows how many are **unused**, **sold** and **voided**. The product's stock is the number of unused codes, and you can't type a stock number yourself. When the last code is sold, the product shows as sold out.
+- **Each variant has its own list.** If the product has variants, pick one under **Codes for** before adding codes.
+- **Use the Show filter** to see **All codes**, **Unused**, **Sold** or **Voided**.
+- **Delete** removes unused codes. Sold codes aren't affected.
+- **Void** takes back a code that was already sold, for example if it was wrong. The buyer can no longer see it. They get the next unused code, or one from the next codes you add, and an email when it's ready. Voiding can't be undone.
+
+If more people order than you have codes, see [Running out of codes](#running-out-of-codes).
+
+### I'll deliver it myself
+
+Use this for work you make after the order, such as a custom design, a recording, or a personalized report.
+
+1. Under **Delivery**, choose **I'll deliver it myself**.
+2. Fill in **When will buyers get it?**, for example "Within 2 business days." It's required. It shows on the product page and in the order email.
+3. Save the product.
+
+When someone orders it, the order shows the item as **Waiting on you**. Open the order and use the [Digital access card](#managing-an-orders-access) to deliver it:
+
+- **Upload finished file** sends the buyer the file. They get an email, and the file shows on their downloads page.
+- **Sent another way** is for when you gave it to them by email or in person. Add an optional note for the buyer, and click **Mark as sent**. The buyer is not emailed, and the note shows on their downloads page.
+
+**Photo:** An order's Digital access card with one item marked Waiting on you, and the Upload finished file and Sent another way buttons.
+
+---
+
+## Access settings
+
+By default, buyers keep their access forever and can download as often as they like. Most stores should leave it that way. You can set limits in the **What do buyers get?** card.
+
+| Setting | What it does |
+| ------- | ------------ |
+| **Download limit** | How many times each buyer can download each item. Leave it blank for unlimited. It's per item, per buyer. Only for **Files & links**. |
+| **Access ends after (days)** | How many days a buyer has access. Leave it blank for forever. Available for **Files & links** and **Codes or license keys**. |
+
+Things to know:
+
+- **Days count from when access is granted.** For a card payment, that's when the buyer pays. For a [Pay another way](#pay-another-way) order, it's when you click **Mark as paid**. For a code that was waiting on stock, it's when the code arrives.
+- **Each order keeps the terms it was sold with.** If you change the limit or days later, only new orders use the new numbers. Past orders stay as they were. You can still change one order by hand. See [Managing an order's access](#managing-an-orders-access).
+- **A retry doesn't cost a download.** If the same buyer asks again from the same connection within about 10 minutes, it isn't counted. This helps with interrupted downloads.
+- **Links count when the buyer opens them from their downloads page.** For a private link, each time the buyer clicks **Open link** there counts as one use. Opening the address some other way doesn't count.
+- **Email scanners can't use up downloads.** The download link in an email opens a page. Downloading happens only when the buyer clicks a **Download** or **Open link** button, so mail security tools that open every link in a message can't spend a buyer's downloads.
+
+---
+
+## What buyers see
+
+### On the product page
+
+Before a buyer adds a digital product to their cart, the product page shows a short note. It says whether they're getting a digital download, a code, or something you deliver. If you set a download limit or an access time limit, the note shows those too.
+
+### At checkout
+
+On a store connected to Stripe:
+
+- **An all-digital cart skips the address step.** The buyer gives their name and email, picks a **Country**, and, if it's the United States, a **ZIP code**. Your store's usual checkout is replaced with a short form in your store's colors, with a **Pay $X** button.
+- **A cart with digital and physical items** uses your template's normal checkout and shipping address.
+- **Every digital item needs a consent checkbox.** It reads "I understand digital items are delivered online and are final sale once accessed." Buyers can't continue until they tick it.
+- **Digital items are final sale by default.** Untick **Final sale — no returns** on a product if you want to allow returns.
+- Buyers pay on the usual secure Stripe page.
+
+**Photo:** The all-digital checkout form with Your details, Country and ZIP code fields, the consent checkbox, and a Pay button.
+
+### Where they get their items
+
+After payment, the buyer can reach their items in four places:
+
+1. **The downloads email.** A **View your downloads** button opens their private downloads page. If the order has codes, they're in the email too.
+2. **The order confirmation page.** A **Your downloads** block has a **Go to my downloads** button. If payment is still being confirmed, it says so and the link appears when it clears.
+3. **Their account.** A **Downloads** tab lists every paid order with digital items. The buyer must have **verified their email** to see it. Otherwise the tab says "Verify your email to see your downloads."
+4. **Order lookup.** Guests who look up an order by email and number get the downloads link on their order page. See [For Your Customers](/docs/for-your-customers#looking-up-an-order-without-an-account).
+
+**Photo:** A buyer's downloads page showing an order with a file with a Download button, a link with an Open link button, and a code in a box with a Copy button.
+
+The downloads page is private. It isn't listed in search engines, and it carries no tracking scripts. It shows, for each item:
+
+- the name, file name and size;
+- the terms, such as "3 of 5 downloads left · Access until Jan 14, 2027";
+- a **Download** or **Open link** button; and
+- for codes, the code itself, with a **Copy** button. Codes show only while access is on.
+
+If access has ended, the item says why: the time ran out, no downloads are left, access is paused, or the store removed the item.
+
+<Callout type="info" title="The link is the key">
+
+Anyone who has a buyer's download link can use their downloads. The page tells buyers not to share it. If a link gets out, you can [replace it](#managing-an-orders-access).
+
+</Callout>
+
+### Emails buyers get
+
+| Email | When | Subject starts with |
+| ----- | ---- | ------------------- |
+| Downloads ready | Payment goes through, or you mark a Pay another way order as paid | "Your downloads from" |
+| Order ready | You upload a finished file for an "I'll deliver it" item | "Your order … is ready" |
+| Code is here | A code that was waiting on stock arrives | "Your code is here" |
+| Link again | You click **Resend access email**, or replace the link | "Your download link for order" |
+
+---
+
+## Managing an order's access
+
+Open any order that has digital items. A **Digital access** card lists each line and each item the buyer has. Staff accounts can't see this card. See [Team & Roles](/docs/team-and-roles).
+
+**Photo:** The Digital access card on an order with a Copy buyer's download link button, a More access options menu, and a row for a file with an Active badge and an options menu.
+
+For each item you see the type (**File**, **Link**, **Code** or **Delivered by store**), a status badge, its terms, and a **Recent downloads** list. Codes show to you as the buyer sees them.
+
+The status badge says **Active**, **Paused**, **Revoked** or **Expired**. Each line also shows a delivery status: **Waiting on you**, **Waiting for codes**, **Delivered** or **Sent another way**.
+
+### At the top of the card
+
+- **Copy buyer's download link** copies their private link, so you can send it yourself.
+- **More access options** has:
+  - **Resend access email** sends the buyer their email again.
+  - **Replace download link…** makes a new link. The old one stops working at once, including the one in their emails. Use it if the link was shared with someone who shouldn't have it. A box then offers **Email the new link** so you can send it. If the order has no email address, copy the new link and send it yourself.
+
+### For each item
+
+Click the options menu beside an item:
+
+| Option | What it does |
+| ------ | ------------ |
+| **Turn off access…** | The buyer can't download or open it any more. You can turn it back on later. |
+| **Turn access back on** | Restores access you turned off, or access that a refund turned off. If the order was cancelled or refunded, it's **Restore access anyway…** and asks you to confirm, because the buyer isn't paid up. |
+| **Reset download count** | Gives the buyer all their downloads back. Shows only on items with a download limit that have been used. |
+| **Add 7 days** / **Add 30 days** | Extends the time limit. Shows only on items that have an end date. |
+| **Remove time limit** | The item no longer expires. Shows only on items that have an end date. |
+
+If there's nothing you can change, the menu says **Nothing to change**.
+
+### Delivering your own items
+
+For an "I'll deliver it myself" line, the card has the **Upload finished file** and **Sent another way** buttons. See [I'll deliver it myself](#ill-deliver-it-myself).
+
+A file you uploaded for one of these lines has a **Download** button, so you can check what the buyer got. Your own downloads don't count toward their download limit. Staff accounts can't use the button.
+
+### Running out of codes
+
+When someone pays and you don't have enough unused codes, the order still goes through. The line says **Waiting for codes**, you're sent an alert, and the buyer's page says "Your code is on its way. We'll email you as soon as it's ready." As soon as you add more codes, waiting buyers get theirs automatically, oldest order first, and an email.
+
+On a [Pay another way](#pay-another-way) order, codes aren't held while the order waits for payment. They're given out when you mark it as paid. The **Mark as paid** box warns you first if you don't have enough, for example "1 code left, this order needs 2."
+
+### Digital items and shipping
+
+Nothing ships, so you don't use **Mark as Fulfilled** on digital items. Delivery happens through the Digital access card. See [Orders](/docs/orders).
+
+---
+
+## Refunds and disputes
+
+Access follows the money. SimplePress turns access on and off for you.
+
+| What happens | What happens to the buyer's access |
+| ------------ | ---------------------------------- |
+| You fully refund the order | Turned off. The item says "Turned off by a refund." |
+| You cancel the order | Turned off. |
+| A buyer opens a dispute | **Paused** while the dispute is open. The buyer's page says "Access is paused for now." |
+| You win the dispute | Turned back on. |
+| You lose the dispute | Turned off. |
+| You partially refund | **Not changed.** The buyer keeps their items. A note on the order reminds you to turn access off by hand if they shouldn't. |
+| A refund fails or is cancelled and the order is paid again | Turned back on, if the refund was what turned it off. |
+
+Access that you turned off by hand is never turned back on by a won dispute or a reversed refund. Only you can undo that.
+
+To get access back after a refund or cancel, use **Turn access back on** or **Restore access anyway…** in the Digital access card. See [Orders](/docs/orders#refunds) for how to refund, and [Disputes](/docs/payments-and-payouts#disputes) for how disputes work.
+
+---
+
+## Tax on digital products
+
+On a Stripe store with **Automatic Tax Collection** on, digital items are taxed by the buyer's **billing address**, because there is no shipping address. This is why all-digital checkout asks for a country and, in the US, a ZIP code.
+
+Each digital product has a **Tax category** in the **What do buyers get?** card. The choices are **General digital**, **eBook**, **Audio**, **Video**, **Digital images/art** and **Software**. It tells Stripe which tax code to use. Digital tax rates vary by state, and the category only matters when automatic tax is on.
+
+Orders paid with [Pay another way](#pay-another-way) collect no tax. See [Tax](/docs/tax#digital-products).
+
+<Callout type="warn" title="We are not tax advisors">
+
+SimplePress is not a tax advisor. Whether and how digital goods are taxed depends on where you and your buyers are. Talk to a qualified tax professional before you choose a tax category.
+
+</Callout>
+
+---
+
+## Pay another way
+
+A store with no Stripe connected can still sell digital products. Buyers order, pay you by a method you choose, and you tap **Mark as paid**.
+
+This applies only to **digital-only carts**. On a store with no Stripe, physical products stay browse-only, with no buy button.
+
+<Callout type="info" title="Stripe stores stay Stripe only">
+
+If Stripe is connected, buyers always pay through Stripe. **Pay another way** isn't offered, and the settings card says so.
+
+</Callout>
+
+### Turn it on
+
+1. Go to **Settings → Payments**.
+2. Add the ways you take payment under **Other ways to pay**, such as Venmo, Cash App, Zelle or bank transfer. See [Payments & Payouts](/docs/payments-and-payouts).
+3. In the **Offer on your store for digital products** card, tick the methods you want buyers to see. Nothing is ticked at first, and nothing ticked means it's off.
+4. Click **Save**.
+
+**Photo:** The Offer on your store for digital products card with a list of tick boxes for Venmo, Zelle and Bank transfer, and a Save button.
+
+<Callout type="warn" title="Bank transfer shows your account details to anyone who orders">
+
+Anyone who places an order sees the details of every method you ticked, including your bank account and routing numbers. Anyone, including people who never pay, can place an order. Tick bank transfer only if you're comfortable with that.
+
+</Callout>
+
+### How an order works
+
+1. The buyer opens checkout and enters their **name** and **email**, ticks the consent box, and passes the spam check. They see "You'll pay by:" with your ticked methods.
+2. They click **Place order**. They land on a page that says **Awaiting payment**. It shows the amount and your payment details, and tells them to include the order number in the note. They're emailed the same ("Complete your payment").
+3. You get a new order email. The order is in your list with an **Awaiting payment** badge.
+4. When the money arrives, open the order and click **Mark as paid**. A box shows the amount and the methods you offered. Click **Mark as paid** again to confirm.
+5. The buyer gets their downloads email.
+
+**Photo:** An order awaiting payment with the Mark as paid button, and the confirmation box with the amount and the "You offered" line.
+
+In your **Orders** list, you can find these by choosing **Awaiting payment** in the **Payment** filter, or by clicking the **Awaiting payment** queue card.
+
+### Unpaid orders
+
+- **Day 3:** the buyer gets a reminder email, "Your order is waiting for payment."
+- **Day 7:** if it's still unpaid at the end of that day (your store's time zone), the order is cancelled automatically and the buyer is told. Its note reads "Cancelled automatically: payment wasn't received within 7 days." Nothing was handed out, so nothing is taken back.
+- To cancel one sooner, open the order and click **More options → Cancel order**. See [Orders](/docs/orders#cancelling-an-order).
+- To clear them all at once, click **Cancel all unpaid orders** on the **Orders** page. It shows only while you have unpaid "Pay another way" orders. Buyers aren't emailed, and each order gets a note saying you cancelled it.
+
+If you mark an order paid by mistake, or want to stop a buyer's access, use the Digital access card.
+
+### Limits of this path
+
+- **No tax is collected** on these orders.
+- **Digital items only.** A cart with a physical item can't be ordered this way.
+- A buyer can have only a few unpaid orders open at once, and your store has a cap too, so a flood of fake orders can't pile up.
+- Stripe features such as automatic refunds don't apply. If you pay a buyer back, do it yourself and record it. See [Orders paid another way](/docs/orders#orders-paid-another-way).
+
+---
+
+## Limits
+
+| Limit | What it is |
+| ----- | ---------- |
+| File size | 500 MB per file. |
+| Storage | 5 GB of digital files for each store. The **Files & links** card shows how much you've used. |
+| Price | Digital items must cost more than $0. Free downloads aren't supported yet. |
+| Product type | Can't change once a product has orders. |
+| Digital delivery per product | One choice per product: files and links, codes, or you deliver it. |
+| Subscriptions | Digital products can't be subscriptions. |
+| Invoices | Digital products can't be added to an [invoice](/docs/invoices). |
+| Square in person | Digital products aren't available for [Square in-person sales](/docs/sell-in-person-with-square). |
+| Store transfer | Digital products aren't moved when a store is transferred. |
+| Download your site | The [export](/docs/data-and-export) lists digital products but doesn't include their files. |
+
+---
+
+## Feature flag
+
+| Setting | Value |
+| ------- | ----- |
+| **Name** | Digital products |
+| **Default** | Off |
+| **Who can turn it on** | A SimplePress admin. You can't toggle it yourself. |
+| **Requires** | Products and Cart |
+
+See [Feature flags](/docs/feature-flags).
+
+---
+
+## Common questions
+
+**Can a buyer download more than once?** Yes, unless you set a **Download limit**. By default it's unlimited.
+
+**A buyer lost their email. What now?** If they have an account with a verified email, the **Downloads** tab lists everything. Guests can look up their order by email and number. You can also open the order and click **Resend access email** or **Copy buyer's download link**.
+
+**A buyer says their download link doesn't work.** Check the order's Digital access card. The item may be turned off, expired, or out of downloads. If you replaced their link, the old one stops working and they need the new one. Click **Resend access email**.
+
+**I replaced a file. Do people who already bought get it?** Yes. Everyone who has that file gets the new version. Buyers who can still download it get an email telling them, unless you untick **Email buyers when replaced** next to that file's **Replace file** button first. To email one buyer yourself, open their order and click **Resend access email**.
+
+**Can I stop selling a file but let past buyers keep it?** Yes. Click **Hide from new buyers** on the file.
+
+**Can I sell the same code twice?** No. Each code goes to one buyer, and duplicates are skipped when you add them.
+
+**Can a digital product have shipping?** No. A product is either physical or digital. Buyers can put both in one cart, and shipping applies only to the physical item.
+
+**Why can't I see the Product type card?** Digital products is off for your store. Ask a SimplePress admin to turn it on.
+
+---
+
+## What you can and can't do
+
+**You can:**
+
+- Sell files, private links, codes, and items you deliver yourself
+- Set a download limit and a time limit, or leave access unlimited
+- Replace a file so every buyer gets the new version
+- Turn access off or on, reset a download count, extend or remove an end date, resend an email, and replace a buyer's link
+- Sell digital products without Stripe by taking payment another way and tapping **Mark as paid**
+
+**You can't:**
+
+- Switch the feature on yourself
+- Upload a file over 500 MB, or store more than 5 GB
+- Sell a digital product or variant for $0
+- Change a product's type after it has orders
+- Collect tax on a Pay another way order
+- Offer a physical product through Pay another way
+- Sell digital products on invoices or at the register with Square
+
+---
+
+## Related pages
+
+<Cards>
+	<Card
+		title="Products"
+		description="Create products, variants, and stock."
+		href="/docs/products"
+	/>
+	<Card
+		title="Orders"
+		description="Fulfill, refund, and cancel orders."
+		href="/docs/orders"
+	/>
+	<Card
+		title="Payments & Payouts"
+		description="Stripe, payouts, and other ways to pay."
+		href="/docs/payments-and-payouts"
+	/>
+	<Card
+		title="Tax"
+		description="Automatic sales tax and what gets taxed."
+		href="/docs/tax"
+	/>
+	<Card
+		title="For Your Customers"
+		description="What shoppers see on your store."
+		href="/docs/for-your-customers"
+	/>
+</Cards>

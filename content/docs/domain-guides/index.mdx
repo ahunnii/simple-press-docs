@@ -1,0 +1,35 @@
+---
+title: Connect your domain
+description: Step-by-step help pointing your domain at your SimplePress store, by registrar.
+---
+
+## Overview
+
+After you add your domain in **Settings → Domain**, you change two records at the company where you bought it. This section shows how, one registrar at a time.
+
+## Where did you buy your domain?
+
+<Cards>
+  <Card title="Namecheap" href="/docs/domain-guides/namecheap" description="Step-by-step with screenshots." />
+</Cards>
+
+## Somewhere else
+
+Every registrar needs the same two records:
+
+| Type | Host / Name | Value |
+| ---- | ----------- | ----- |
+| A | `@` | The server address shown in **Settings → Domain** |
+| CNAME | `www` | Your domain, for example `myshop.com` |
+
+1. Delete any other A, AAAA or CNAME record on `@` or `www`. This includes the registrar's parking or forwarding records.
+2. Leave email records (MX and TXT) alone.
+3. In **Settings → Domain**, click **Verify DNS**.
+
+<Callout type="info" title="Using a subdomain?">
+  If your address looks like `shop.example.com`, email help@generativejustice.org and we'll give you the right records.
+</Callout>
+
+<Cards>
+  <Card title="Custom Domain" href="/docs/domain" description="Add, verify and remove your domain." />
+</Cards>

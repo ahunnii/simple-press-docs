@@ -1,6 +1,6 @@
 ---
 title: Email Marketing
-description: Write a campaign, choose who gets it, send it now or schedule it, and see how it went. Also covers your email style and the abandoned checkout email for shoppers who leave before paying.
+description: Write a campaign, choose who gets it, send it now or schedule it, and see how it went. Also covers email designs, the welcome email, the sign-up page, your email style and the abandoned checkout email for shoppers who leave before paying.
 ---
 
 ## Overview
@@ -13,7 +13,9 @@ Email Marketing lets you write one email, called a **campaign**, and send it to 
 
 You pick a starting point, write the email, choose who gets it, send yourself a test, and then send it now or schedule it for later. Sending happens in the background over the next few minutes, so you can leave the page. Every campaign you send is kept in a history, with the results for each person.
 
-Your emails also match your store. The **Email style** page sets the colors, font, header and footer. See [Your email style](#your-email-style).
+Your emails also match your store. The **Email style** page sets the colors, font, header and footer, and the **design** gives the email its overall look. See [Your email style](#your-email-style) and [Email designs](#email-designs).
+
+Two more tools help you grow your list. A [welcome email](#welcome-email) goes out on its own to each new subscriber, and a ready-made [sign-up page](#sign-up-page) at `/newsletter` lets anyone join.
 
 Only customers who chose to receive your emails get a campaign, however you narrow the list. They can opt in at checkout, with a sign-up form on your site, or from their account. See [Who Receives Your Campaigns](#who-receives-your-campaigns) and [Choosing who gets it](#choosing-who-gets-it).
 
@@ -33,7 +35,7 @@ This page also covers the **abandoned checkout email**, a separate automatic mes
 
 In your admin sidebar, open **Marketing → Email Marketing**. You can also type "Send email marketing" into the search box at the top of the admin to jump straight there. The sidebar link and search entry only appear once the feature is on.
 
-The page is titled **Email Marketing** ("Send a one-off announcement or newsletter to your opted-in customers"). It has an **Email style** button, a **Add campaign** button, an **Audience** card, and a **Campaign history** list. The **Audience** card here counts everyone who has opted in. You choose a smaller group for each campaign when you write it.
+The page is titled **Email Marketing** ("Send a one-off announcement or newsletter to your opted-in customers"). It has **Email style**, **Welcome email** and **Add campaign** buttons, an **Audience** card, a **Sign-up page** card, and a **Campaign history** list. The **Audience** card here counts everyone who has opted in. You choose a smaller group for each campaign when you write it.
 
 ![The Email Marketing page with the New campaign button, the Audience card showing a count and an Export CSV button, and the Campaign history table with campaigns in different states](/images/email-marketing/marketing-page.png)
 
@@ -72,7 +74,8 @@ You can't add people to the list yourself. Customers join in one of these ways:
 
 - **At checkout.** When Email Marketing is on, your checkout page shows a box that reads **Email me news and offers from** your store name. It sits directly above the pay button on every template (on the Default template, above **Continue to Payment**). It starts **unticked**, so a shopper has to tick it on purpose. They are added once their payment goes through. Leaving it unticked never removes someone who already opted in. The same box appears on the subscription sign-up page, above **Continue to secure checkout**. Donation forms don't have it.
 - **With a sign-up form on your site.** Some templates have a newsletter sign-up form. The visitor types their email and gets a confirmation email. They are **only added after they click the confirm button** in it. This is called double opt-in, and it stops anyone from signing up someone else's address. The link in the email lasts 7 days. After that, they need to sign up again. See the list of templates below.
-- **From their account.** A signed-in customer opens **Preferences** and switches on **Marketing Emails**. The sentence beside the switch reads "Receive news, promotions, and updates from" your store name, and it then shows **Subscribed**. A message confirms: "You're now subscribed to marketing emails." Switching it off says "You've unsubscribed from marketing emails." This switch keeps working even when the Email Marketing feature is off.
+- **From their account.** A signed-in customer opens **Preferences** and switches on **Marketing Emails**. The sentence beside the switch reads "Receive news, promotions, and updates from" your store name, and it then shows **Subscribed**. A message confirms: "You're now subscribed to marketing emails." Switching it off says "You've unsubscribed from marketing emails." This switch keeps working even when the Email Marketing feature is off. A signed-in customer who hasn't ordered yet can subscribe here too, as long as they've verified their email. If they haven't, they see a **Send verification email** button instead of the switch.
+- **From your sign-up page.** Anyone can join from `/newsletter`. See [Sign-up page](#sign-up-page).
 - **From an invite after a move.** If your store came from another website, our team can bring your old contact list over. Each person who was subscribed there gets one invite, and joins only if they click **Yes, keep me on the list**. See [Bring Your List From Your Old Website](#bring-your-list-from-your-old-website).
 - **By changing their mind.** After unsubscribing, a customer who had subscribed before can click **Resubscribe** on the page they land on. See [Unsubscribing](#unsubscribing).
 
@@ -252,23 +255,64 @@ Good to know:
 
 ---
 
+## Email designs
+
+A **design** is the frame around your message: the header, the card, the headings, the lines and the buttons. SimplePress has five.
+
+| Design | What it looks like |
+| --- | --- |
+| **Classic** | Your logo on top, a clean white card. |
+| **Banner** | A bold color band with your name across the top. |
+| **Letter** | Looks like a personal note from you. |
+| **Bold** | Big headline and full-width buttons for sales. |
+| **Editorial** | Magazine-style serif headings and fine rules. |
+
+Your colors, font and logo from [Your email style](#your-email-style) still apply in every design. A design only changes the frame.
+
+**Photo:** Screenshot of the Design section with five thumbnail cards, one marked as selected.
+
+### Pick your store default
+
+Open **Marketing → Email Marketing → Email style**. The **Default design** card at the top shows the five designs as small preview cards. Pick one and click **Save**. New campaigns start with this design, and so do your welcome email and the confirmation email.
+
+### Change the design for one campaign
+
+In the campaign editor, scroll to the **Design** section. It says "The look of the email around your message. Your colors, font and logo from Email style still apply." Click a card to pick a different design for this campaign. The campaign page shows the design that was used. If you never picked one, it says **Store default**.
+
+### Tips
+
+- **Bold** turns a quote block into a highlighted box. It's a good way to show a promo code. The **Promo code** starter uses it.
+- Check the **Preview** after you switch. A long headline may wrap differently in each design.
+- Changing the design of one campaign doesn't change your store default.
+
+---
+
 ## Starting points
 
-Click **Add campaign** and you land on a page called **Add campaign**: "Pick a starting point. Everything is editable, and nothing is saved until you save the draft." Pick a card to open the editor with that layout already filled in.
+Click **Add campaign** and you land on a page called **Add campaign**: "Pick a starting point. Everything is editable, and nothing is saved until you save the draft." Pick a card to open the editor with that layout already filled in. Each card shows a real preview of the email, in your colors and font.
 
-![The New campaign page with five starting point cards: Start from scratch, Sale, New arrival, Event and Newsletter](/images/email-marketing/new-campaign-starting-points.png)
+**Photo:** Screenshot of the Add campaign page with the starting point cards, each showing a small preview of the email.
 
-| Starting point | What you get |
-| --- | --- |
-| **Start from scratch** | An empty page. |
-| **Sale** | A big headline, a line for the details, and a **Shop the sale** button that links to your shop. |
-| **New arrival** | A headline, a short intro, a Products block to show what's new, and a sign-off. Only shown when the **Products** feature is on. |
-| **Event** | The event name, **When** and **Where** lines, a short description, and an **RSVP** button that links to your contact page. |
-| **Newsletter** | A short hello, two stories separated by lines, and a **Quick notes** list. |
+| Starting point | What you get | Suggested design |
+| --- | --- | --- |
+| **Start from scratch** | An empty page. | Your store default |
+| **Sale** | A big headline, a line for the details, and a **Shop the sale** button that links to your shop. | Your store default |
+| **New arrival** | A headline, a short intro, a Products block to show what's new, and a sign-off. Only shown when the **Products** feature is on. | Your store default |
+| **Event** | The event name, **When** and **Where** lines, a short description, and an **RSVP** button that links to your contact page. | Your store default |
+| **Newsletter** | A short hello, two stories separated by lines, and a **Quick notes** list. | Your store default |
+| **Thank you** | A warm note of thanks to your customers, with a sign-off. | Letter |
+| **Holiday** | A seasonal greeting, a list for your holiday hours and last order dates, and a **Shop now** button. | Banner |
+| **Promo code** | A headline, a line about the offer, a highlighted box for your code, the expiry date, and a **Shop now** button. | Bold |
+| **Announcement** | A photo, a big headline, a few lines of news and a **Learn more** button. | Editorial |
+| **Back in stock** | A headline, a short note, and a Products block to show what's back. Only shown when the **Products** feature is on. | Classic |
 
-Everything in **[square brackets]** is a placeholder. Replace each one with your own words, in the subject line, the preview text and the message, before you send. Read the email through (and send yourself a test) to catch any brackets you missed. Also check the buttons: the **Sale** button goes to your shop and the **Event** button goes to your contact page, so change the address if you want them to go somewhere else.
+Each starter opens with a design that suits it. You can change it in the **Design** section. See [Email designs](#email-designs).
+
+Everything in **[square brackets]** is a placeholder. Replace each one with your own words, in the subject line, the preview text and the message, before you send. Read the email through (and send yourself a test) to catch any brackets you missed. Also check the buttons: they link to your shop or your contact page, so change the address if you want them to go somewhere else.
 
 If the subject, preview text or message still has text in [brackets], an amber note appears on the campaign page and in the **Send** and **Schedule** boxes: "Your email still has placeholder text in [brackets]. Replace it before sending." The note doesn't block sending, but read the email through before you do.
+
+The **Announcement** starter comes with a **sample photo**. Sending is blocked until you replace it with your own photo or remove it. The note says "Replace the sample photo with your own, or remove it."
 
 Nothing is saved until you click **Save draft**. If you pick a starting point and change your mind, go **Back** and pick another.
 
@@ -331,17 +375,23 @@ To get rid of a draft, open it and click **Delete draft**. A box asks "Delete th
 
 ### Sending a Test First
 
-Before you send to everyone, click **Send test to myself**. SimplePress saves your draft first, then sends the test. A message appears: "Test email sent to [your address]."
+Before you send to everyone, click **Send test**. SimplePress saves your draft first, then opens a box called **Send a test email**. It says "Sends the draft as it looks now. The subject starts with [Test] and the unsubscribe link does nothing."
+
+Choose who gets it:
+
+- **Me.** The test goes to the email address of the **account you're signed in with**, not necessarily the store's owner email. If a Manager sends it, it goes to the Manager's inbox.
+- **Other addresses.** Type up to **3** email addresses, separated by commas or new lines. This is handy for showing a draft to a partner or a friend before it goes out.
 
 Be aware of these details:
 
-- The test goes to the email address of the **account you're signed in with**, not necessarily the store's owner email. If a Manager sends it, it goes to the Manager's inbox.
-- The subject starts with **[TEST]**.
-- It uses your [email style](#your-email-style), and any Products block shows your current products, like the real send. A test goes only to you, whatever audience you chose.
+- The subject starts with **[Test]**.
+- It uses your [email style](#your-email-style) and the design you picked, and any Products block shows your current products, like the real send. A test never goes to your audience, whatever you chose.
 - The **Unsubscribe** link at the bottom is only a sample. Clicking it opens a page titled "This is a test email" that says nothing was changed. Real customers get a working link.
-- The "Test email sent" message only means SimplePress handed the email off. If it doesn't show up within a few minutes, check the spam folder. If the test fails, you see an error message instead: "The test email couldn't be sent. Please try again."
-- If you send a lot of tests in a short time, you'll see "Too many test emails. Please try again later." Wait a bit and try again.
+- A message appears when it's sent. It only means SimplePress handed the email off. If it doesn't show up within a few minutes, check the spam folder. If the test fails, you see an error message instead.
+- Tests are limited each hour. Each address counts as one test, so sending to 3 addresses uses 3. If you hit the limit you'll see "Too many test emails. Please try again later." Wait a bit and try again.
 - The test button needs a subject and a message.
+
+**Photo:** Screenshot of the Send a test email box with "Me" and "Other addresses" choices.
 
 ### Sending to Your Audience
 
@@ -556,6 +606,20 @@ Each recipient has one of these statuses:
 
 ![A sent campaign's page with the result numbers across the top, the Email content card, and the Recipients table with the Status filter](/images/email-marketing/campaign-detail.png)
 
+### Sharing a campaign (View in browser)
+
+Every campaign you send has a web copy. Sent emails include a small line at the top that says **View this email in your browser**. People can use it if the email looks odd in their mail app.
+
+You can share the web copy yourself, on social media or your own site. Open a sent campaign and find **Web link** in the **Email content** card. Click **Copy** to copy the link, or **Open** to see the page.
+
+Good to know:
+
+- The web copy hides the **Unsubscribe** link, so anyone you share it with can't unsubscribe someone else by accident.
+- Anyone with the link can read the email. Don't put private information in a campaign.
+- The link is for campaigns that have been sent. Drafts and tests don't have one.
+
+**Photo:** Screenshot of a sent campaign's Email content card showing the Web link with Copy and Open buttons.
+
 ### Canceling a Campaign
 
 If a campaign is **Queued** or **Sending**, a **Cancel campaign** button appears at the top of its page. A campaign that is only **Scheduled** hasn't started, so there's nothing to cancel. Use **Unschedule to edit** on its page instead, or **Unschedule** from its row's **⋯** menu. See [Scheduling a campaign](#scheduling-a-campaign). A box asks "Cancel this campaign?" and explains that sending stops right away for everyone who hasn't been emailed yet. Click **Cancel campaign** to stop, or **Keep sending** to go back.
@@ -566,9 +630,105 @@ If a campaign is **Queued** or **Sending**, a **Cancel campaign** button appears
 
 ---
 
+## Welcome email
+
+The welcome email is a message that goes out on its own, once, to each new subscriber. It's a friendly way to say thanks and set expectations. It's off until you turn it on.
+
+Open **Marketing → Email Marketing** and click **Welcome email**.
+
+**Photo:** Screenshot of the Welcome email page with the on/off switch, subject, message and preview.
+
+### Setting it up
+
+1. Write a **Subject**. A new store starts with "Welcome to" and your store name.
+2. Add **Preview text** if you like. It's the short teaser that shows next to the subject in most inboxes.
+3. Write your **Message**. A starting message is already there, with a few [bracketed] prompts to replace. Your business address and an unsubscribe link are added at the bottom for you.
+4. Pick a **Design** under the message. See [Email designs](#email-designs).
+5. Check the **Preview** on the right.
+6. Click **Send test** to see it in your own inbox. It sends what you see on the page, saved or not.
+7. Turn on **Send a welcome email to new subscribers**, then click **Save changes**.
+
+### When it sends
+
+It's sent **once**, right after someone confirms their sign-up from the form on your website or from your [sign-up page](#sign-up-page).
+
+It is **not** sent to:
+
+- people who subscribe at checkout;
+- people who switch on **Marketing Emails** in their account;
+- people who unsubscribed and then resubscribe;
+- anyone who has since unsubscribed, or is on your do-not-email list.
+
+### What stops you turning it on
+
+The switch stays off, and a short note tells you why, until all of these are done:
+
+- The subject isn't empty.
+- The message isn't empty.
+- No text is left in [square brackets].
+- No sample photo is left in the message.
+
+You also need a full business address in **Settings → General**, like campaigns. Until you add one, a **Business address needed** warning shows at the top of the page and no welcome emails go out. See [Business address](/docs/general-settings#business-address).
+
+### Welcome offer
+
+You can give every new subscriber a discount. On the **Welcome email** page, find the **Welcome offer** card and turn on **Give new subscribers a discount**. Each person who confirms gets their own single-use code in the welcome email.
+
+1. Choose **Percent off** (1 to 50) or **Dollars off** ($1 to $500) and enter the amount.
+2. Optional: add a **Minimum order**. Leave it empty for no minimum.
+3. Optional: set **Code expires after** a number of days (1 to 365). The days count from the day they confirm. Leave it empty for a code that never expires.
+4. Click **Save changes**.
+
+The email shows a box above the footer with their code, such as `WELCOME-7F3K9Q`, what it's worth, the minimum and expiry if you set them, and a **Shop now** button. The preview and **Send test** show a sample code, `WELCOME-SAMPLE`, so you can see how it looks. A sample code doesn't work at checkout.
+
+Good to know:
+
+- Each code works once, for one order. Someone can't share one code with a crowd.
+- The code is for a **first order** only. If the email entered at checkout already has a paid order with your store, checkout turns the code down with "This welcome code is for your first order."
+- Only a person's first sign-up gets a code. Clicking the confirm link again, or unsubscribing and signing up again, doesn't make a second one. Neither does signing up again with a variation of the same address, such as `jane+deals@example.com`, or a Gmail address with extra dots.
+- People who subscribe at checkout, or who were already on your list, don't get a code.
+- The card counts the codes given and how many have been used, such as "12 codes given, 3 used". These codes don't appear on the **Discounts** page, so your own list stays tidy. Orders that use one show the code as usual.
+- **Show the offer on sign-up forms** (on by default) adds a line such as "Get 10% off your first order" to your `/newsletter` page. Turn it off to keep the offer a surprise for the email. Sign-up forms built into your template's own pages don't show it.
+- The offer only runs while the welcome email can actually go out: the welcome email is on and finished, your store is live, and your full business address is in **Settings → General**. When something is missing, nobody gets a code and your `/newsletter` page doesn't show the offer line.
+- A yellow warning on the card tells you what's stopping it: the welcome email is off, **Add your postal address**, **Finish the welcome email**, or **Coupons & Discounts** is off in **Settings → Features**. In each case nobody gets a code, because it can't reach them or be used at checkout.
+- No code is made for someone the welcome email won't reach, such as an address on your do-not-email list.
+- In **Download your site**, the discounts spreadsheet marks these codes **Welcome offer** under **Created by**.
+
+---
+
+## Sign-up page
+
+Every store has a sign-up page at `/newsletter` (for example, `yourstore.com/newsletter`) while Email Marketing is on. You don't have to build it. It shows your logo, a heading, a short intro, a box for an email address, and a **Sign up** button. A visitor gets the usual confirmation email and joins once they confirm.
+
+The page links to your own **Privacy policy** page when you've published one.
+
+**Photo:** Screenshot of the sign-up page on a storefront with the heading, intro and email box.
+
+### Find the link
+
+On the Email Marketing page, the **Sign-up page** card shows the address. Click **Copy link** to copy it, or **Open page** to see it in a new tab. Share the link on social media, in your email signature, or on a flyer.
+
+### Add it to your site
+
+Visitors won't find the page unless you link to it. Add it to your menu or your footer quick links on the **Header & footer** screen. The card has a link straight there. See [Header & Footer](/docs/navigation).
+
+### Change the words
+
+On the **Welcome email** page, the **Sign-up page** card lets you change:
+
+- **Heading**, up to the limit shown.
+- **Intro text**, up to the limit shown.
+- **Ask for first name.** Turn it on to add a first name box.
+
+Leave a box empty to use the standard wording.
+
+If Email Marketing is turned off, the page shows "page not found". Turn the feature back on and it returns. See [Feature Flag](#feature-flag).
+
+---
+
 ## What Customers See
 
-Customers receive an email from **your store name via SimplePress**. If they reply, the reply goes to your store's **Owner email** from [General Settings](/docs/general-settings). It has the header you chose on the [Email style](#your-email-style) page (your logo or your store's name) at the top, your message, and a small grey footer. If you turned on social links or wrote a footer note, they sit in the footer too:
+Customers receive an email from **your store name**. If they reply, the reply goes to your store's **Owner email** from [General Settings](/docs/general-settings). It has the header you chose on the [Email style](#your-email-style) page (your logo or your store's name) at the top, your message, and a small grey footer. If you turned on social links or wrote a footer note, they sit in the footer too:
 
 > You received this email because you opted in to marketing emails from [your store]. Unsubscribe
 >
@@ -588,7 +748,9 @@ Unsubscribing happens when they press the button, or when they use the one-click
 
 Some other pages a customer might see:
 
-- **An old or broken link.** "This link isn't valid" with "Please use the link from the latest email we sent you." Or, if the link is too old, "This link has expired". The page says "Confirmation links only last a limited time." and asks the shopper to sign up again on your store to get a fresh one.
+- **An old or broken link.** A friendly page says "This link isn't valid" with "Please use the link from the latest email we sent you." Or, if the link is too old, "This link has expired". The page says "Confirmation links only last a limited time." and has a **Sign up again** button to get a fresh one. The page also has a **Back to** your store name button.
+- **After confirming.** Once someone confirms, they see "You're subscribed" and a **Back to** your store name button, which takes them to your homepage.
+- **The confirmation email.** It now uses your [email style](#your-email-style), so it matches your campaigns and welcome email.
 - **Feature off.** "Email sign-up isn't available".
 - **A failure.** "We couldn't unsubscribe you right now. Please try again."
 
@@ -715,7 +877,8 @@ You can turn Email Marketing on or off yourself. While it's off:
 - You can't save, test or send campaigns. If you open a draft or **Add campaign**, you're sent back to the Email Marketing page. Campaigns that were already sent, or are sending, can still be opened.
 - A campaign that is mid-send **pauses** and picks up again when you turn the feature back on. You can still cancel it while the feature is off.
 - A **Scheduled** campaign waits. If the feature is still off 24 hours after its scheduled time, the campaign is marked **Failed**. You can still **Unschedule to edit** it while the feature is off, but **Duplicate** is hidden.
-- The **Email style** page and the **Email style** button are hidden, and you can't change your email style.
+- The **Email style** page and the **Email style** button are hidden, and you can't change your email style. The **Welcome email** page is hidden too, and no welcome emails go out.
+- Your sign-up page at `/newsletter` shows "page not found".
 - Your checkout page stops showing the "Email me news and offers" box, and newsletter sign-up forms on your site stop taking sign-ups. A customer's account switch keeps working.
 - Your opted-in customers and their choices are kept, you can still export the list, and the unsubscribe page still works. Turn the feature back on and everything is ready.
 
@@ -729,9 +892,10 @@ See [Feature Flags](/docs/feature-flags).
 
 **You can:**
 
-- Start from a ready-made layout (Sale, New arrival, Event or Newsletter), or from a blank page
+- Start from a ready-made layout (Sale, New arrival, Event, Newsletter, Thank you, Holiday, Promo code, Announcement or Back in stock), or from a blank page
+- Pick one of five email designs for your store, and a different one for any campaign
 - Write a campaign with formatting, links, images, buttons, spacing and product cards, and save it as a draft
-- Preview the whole email on desktop and mobile widths, and send yourself a test
+- Preview the whole email on desktop and mobile widths, and send a test to yourself or up to 3 other addresses
 - Choose your colors, font, header, social links and footer note on the Email style page
 - Send a campaign to everyone who opted in, or only to a group: customers, people who haven't ordered, people who bought certain products, people who haven't ordered in a while, or recent sign-ups
 - Send it now, or schedule it from 10 minutes up to 90 days ahead
@@ -743,6 +907,8 @@ See [Feature Flags](/docs/feature-flags).
 - Mark a customer as unsubscribed when they ask you to (Owners and Managers)
 - See each customer's consent history, in the **Recent activity** list on their page
 - Download your opted-in list as a spreadsheet, with how and when each person agreed
+- Send a welcome email to each new subscriber, and share a ready-made sign-up page
+- Share a web copy of any sent campaign with a link
 - Send an automatic reminder to shoppers who leave the payment page, with an unsubscribe link and your address in its footer, and change its subject and intro text
 
 **You cannot:**
@@ -773,6 +939,15 @@ Check five things: Email Marketing is on, you've added a full business address (
 
 **My audience is smaller than my list.**
 You probably picked a group. Check the **Audience** card at the top of the editor: it starts at **All subscribers**, and the other choices narrow it. The count under the choices shows who it reaches. Anyone who unsubscribed, bounced or marked an email as spam is always left out.
+
+**Why did my new subscriber not get a welcome email?**
+Check the switch on the **Welcome email** page, your business address in **Settings → General**, and that no [bracketed] text or sample photo is left in the message. It's also not sent to people who subscribed at checkout or in their account, or who resubscribed. See [Welcome email](#welcome-email).
+
+**Where do I find my sign-up page?**
+It's at `/newsletter` on your site. The **Sign-up page** card on the Email Marketing page has **Copy link** and **Open page**. See [Sign-up page](#sign-up-page).
+
+**Can I share a campaign on social media?**
+Yes. Open the sent campaign and copy its **Web link**. See [Sharing a campaign](#sharing-a-campaign-view-in-browser).
 
 **Can I email only the people who bought a certain product?**
 Yes. Choose **Bought specific products**, click **Choose products**, and pick up to 20. Anyone on your list with a paid order for at least one of them is included. This needs the **Products** feature to be on.

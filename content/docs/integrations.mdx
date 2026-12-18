@@ -10,6 +10,7 @@ Connect outside services to your store from **Settings → Integrations**. The p
 - **Payments** is a pointer to **Settings → Payments**, where **Stripe** takes card payments at your checkout. See [Stripe](#stripe) below.
 - **Analytics & tracking** holds **Umami Analytics**, **Google Analytics** and **Meta Pixel**. See [Analytics & tracking](#analytics--tracking).
 - **Customer chat** holds the **Chat assistant** card. See [Chat assistant](#chat-assistant).
+- **Text messaging** holds the **Text messaging** card, for texts you send with another tool. See [Text messaging](#text-messaging).
 - **Accounting** holds **QuickBooks Online**, which sends deposit and final invoices for quotes. See [QuickBooks Online](#quickbooks-online).
 - **Developer** holds **API keys**. See [API keys](#api-keys).
 
@@ -35,7 +36,7 @@ Also, we are NOT tax advisors or accountants, and we can't give tax advice. Plea
 
 Stripe is the payment processor behind your storefront. It has its own page now: **Settings → Payments**. Connect your Stripe account there, turn on Automatic Tax Collection, and see your payment providers.
 
-Until Stripe is connected, customers can browse and fill their cart, but they can't check out. Only Owners can connect or disconnect Stripe, and Managers can see its status.
+Until Stripe is connected, customers can browse and fill their cart, but they can't check out. Only Owners can connect or disconnect Stripe, and Managers can see its status. Finish connecting in the same browser where you clicked **Connect with Stripe**.
 
 For the steps, the status badges, and what happens when you disconnect, see [Connecting Stripe](/docs/payments-and-payouts#connecting-stripe). For the tax switch, see [Tax](/docs/tax).
 
@@ -46,7 +47,7 @@ For the steps, the status badges, and what happens when you disconnect, see [Con
 Stripe handles payments at your online checkout. You can take money other ways, and these don't need Stripe.
 
 - **Manual orders.** For a phone order or an in-person sale, create the order yourself under **Orders** and set the **Payment method** to Card, Cash or Check. No card is charged. See [Orders](/docs/orders).
-- **Invoices.** Bill a customer directly and list how they can pay you: bank transfer, PayPal, Venmo, Cash App, Zelle, cash or check, or something else. You record the payment when it arrives. Add your methods once, in **Settings → Payments** under **Other ways to pay**. See [Invoices](/docs/invoices).
+- **Invoices.** Bill a customer directly and list how they can pay you: bank transfer, PayPal, Venmo, Cash App, Zelle, cash or check, or something else. You record the payment when it arrives. Add your methods once, in **Settings → Payments** under **Other ways to pay**. Only the store Owner can change these details. See [Invoices](/docs/invoices).
 - **Donations.** Your donate page can take card gifts through Stripe, and also show your Venmo and Cash App. They come from the same **Other ways to pay** list. Venmo and Cash App work even if Stripe isn't connected. See [Donations](/docs/donations).
 
 Customers can't pay with these methods at your normal checkout. Checkout goes through Stripe only. It shows cards plus any other payment methods you've turned on in your Stripe account. Delayed methods such as bank debits are supported too. The order appears once the money clears; see [Bank debits and other delayed payment methods](/docs/payments-and-payouts#bank-debits-and-other-delayed-payment-methods).
@@ -242,12 +243,166 @@ The **Chat assistant** card adds a chat button to your storefront. It works with
 3. Paste it into **Embed code**. You can paste the full snippet or just the widget ID. SimplePress shows "Recognized: ..., widget ..." and saves only the widget ID. The rest of the paste is ignored.
 4. Choose **When should chat load?**:
    - **When a visitor taps Chat with us (recommended)**: pages are faster, and the chat tool can't track visitors who never open it. It doesn't need the cookie banner.
-   - **On every page**: needed if GoHighLevel's SMS (A2P) compliance review says the chat widget isn't on your website. The chat tool then loads for every visitor, so it may set cookies and receive visitors' IP addresses before they open it. It isn't part of the cookie banner, so keep your Privacy Policy up to date.
+   - **On every page**: needed if GoHighLevel's SMS (A2P) compliance review says the chat widget isn't on your website. The chat tool then loads for every signed-out visitor, so it may set cookies and receive their IP addresses before they open it. Signed-in customers still open it with a tap. It isn't part of the cookie banner, so keep your Privacy Policy up to date.
 5. Click **Save changes**. You'll see "Chat assistant saved" and a reminder to update your Privacy Policy.
 
 To change only the loading choice, switch it and click **Save changes**. To take chat off, click **Remove**, then confirm **Remove chat assistant?**
 
-The chat button is hidden while you're signed in, so check it in a private window. It never shows on admin, sign-in, account, checkout or order pages.
+Chat only shows on your own domain (for example yourshop.com), not on your SimplePress address. It's hidden while you're signed in, so check it in a private window. It never shows on admin, sign-in, account, checkout or order pages. Only the Owner can change this card.
+
+---
+
+## Text messaging
+
+SimplePress doesn't send texts. This card is for texts you send customers with another tool, like GoHighLevel or Vagaro. Phone carriers check your Privacy Policy and Terms of Service before they approve that tool to text for you (the A2P 10DLC check), and this card keeps both pages ready for it.
+
+1. Go to **Settings → Integrations** and find the **Text messaging** card.
+2. Turn on **We text customers**.
+3. Fill in the rest. Leave **Program name** blank to use "your store name Text Messages". Tick what you send and how people agree to texts (at least one of each). Leave **Support phone** and **Support email** blank to use your store's contact details.
+4. Click **Save changes**.
+5. Go to **Site Setup → Policies**. On the Privacy and Terms tabs, click **Insert updated sections**, review the new **Text Messaging (SMS)** and **Text Messaging Program** sections, then save.
+
+The sections cover what carriers look for: no sharing of mobile numbers for marketing, STOP and HELP, message frequency, message and data rates, and that agreeing to texts isn't required to buy. **Promotions and offers** only appear if you tick them.
+
+Consent from your website's contact form arrives by email; consent from Forms is saved with each entry.
+
+Until your policies match the card, the card, your dashboard and the Policies page say so. If you turn texting off, they tell you to take the sections out.
+
+<Callout type="info">
+Your policies must be live before you ask for the carrier check. A store in coming-soon mode, or a hidden Privacy Policy or Terms page, fails it.
+</Callout>
+
+Managers can see this card. Only the Owner can change it.
+
+---
+
+## Webhooks
+
+The **Webhooks** card is in the **Leads** section. It sends each new lead to another tool you use, like GoHighLevel, Zapier or Make, the moment it comes in. Paste the webhook URL your tool gives you, pick what to send, and you're done.
+
+### What it sends
+
+Tick any of these for each webhook:
+
+- **Form submissions**: entries from your Forms. Choose **All forms** or **Pick forms**.
+- **Contact form messages**: messages from your website's contact form.
+- **Quote requests**: leads from your quote calculators, with the estimate the visitor saw (if they saw one).
+- **Confirmed newsletter sign-ups**: people who confirmed their email for your newsletter.
+
+Each lead includes the person's name, email and phone when they gave them, every answer, and their text-message consent when you asked for it. Nothing is sent for orders or payments.
+
+### Adding a webhook
+
+1. Go to **Settings → Integrations** and find the **Webhooks** card.
+2. Click **Add webhook**.
+3. Give it a **Name** (for example "GoHighLevel") and paste the **Webhook URL**. It must start with `https://`.
+4. Tick what to send, then click **Add webhook**.
+5. A **Signing secret** appears once. Copy it if your tool checks signatures (most don't). You can make a new one later with **New secret**.
+6. Click **Send test** to send a made-up lead, so your tool can see the fields.
+
+After you save, the card only shows the start of the URL (for example `hooks.zapier.com…`), because webhook URLs often contain a private key. To change it, click **Edit** and paste the new URL.
+
+Each webhook shows how its last delivery went, like "Delivered 2 min ago (200)" or "Failed: 404 at Dec 16, 3:04 PM". Use the switch to pause one without deleting it. A store can have up to 5 webhooks.
+
+### Setting up GoHighLevel
+
+1. In GoHighLevel, go to **Automation** and create a workflow.
+2. Add the trigger **Inbound Webhook**. Copy the URL it shows.
+3. Add it in SimplePress as above, then click **Send test** (choose the kind of lead you want to map).
+4. Back in the GoHighLevel trigger, load the sample request and pick the test. Then map fields such as `data.contact.email` and `data.contact.phone` in your next step, for example a contact action.
+
+### Setting up Zapier
+
+1. In Zapier, create a Zap. For the trigger, choose **Webhooks by Zapier**, then **Catch Hook**.
+2. Copy the webhook URL Zapier gives you and add it in SimplePress.
+3. Click **Send test** in SimplePress, then **Test trigger** in Zapier. Your fields appear for the next steps.
+
+Make works the same way with its **Webhooks → Custom webhook** module.
+
+### What a lead looks like
+
+Each lead is a POST with a JSON body like this:
+
+```json
+{
+  "id": "5f0c8a7e-2b1d-4c3e-9f6a-7d8e9f0a1b2c",
+  "type": "form.submitted",
+  "createdAt": "2026-12-16T15:04:05.000Z",
+  "store": { "name": "Your Store", "url": "https://yourstore.com" },
+  "data": {
+    "formId": "cm4abc123",
+    "formName": "Book a consult",
+    "submissionId": "cm4def456",
+    "contact": {
+      "name": "Ada Lovelace",
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "email": "ada@example.com",
+      "phone": "313 555 0100"
+    },
+    "answers": [
+      { "label": "Your name", "type": "text", "value": "Ada Lovelace" },
+      { "label": "Email", "type": "email", "value": "ada@example.com" },
+      { "label": "Phone", "type": "phone", "value": "313 555 0100" }
+    ],
+    "smsConsent": {
+      "agreed": true,
+      "at": "2026-12-16T15:04:05.000Z",
+      "text": "The exact wording they agreed to"
+    }
+  }
+}
+```
+
+The `type` is `form.submitted`, `contact.submitted`, `quote.submitted` or `newsletter.confirmed`, and `data` changes with it:
+
+- **Contact form messages**: `contact`, `message`, and `subject` and `preferredContact` when given.
+- **Quote requests**: `quoteId`, `calculatorName`, `contact`, `answers` (label and value), and `estimate` with `low`, `high` and `currency` when the visitor was shown one.
+- **Newsletter sign-ups**: `contact` (the email), `source` (`website` when they signed up on your site, `import-invite` when they confirmed an invite you sent to an imported list), and `offerCode` when your store gives new subscribers a welcome code.
+
+Fields with no answer are left out of `contact`. `smsConsent` only appears when the form asked. A **Send test** lead also has `"test": true`.
+
+Every request has these headers: `X-SimplePress-Event` (the type), `X-SimplePress-Delivery` (the same as `id`, so you can skip repeats) and `X-SimplePress-Signature`.
+
+### Checking the signature
+
+If you write your own receiver, check that a request really came from your store. The signature header looks like `t=1765897445,v1=5257a8...`. `v1` is an HMAC-SHA256, in hex, of the timestamp, a dot and the raw request body, made with your signing secret. In Node:
+
+```js
+import crypto from "node:crypto";
+
+function isFromSimplePress(rawBody, header, secret) {
+  const parts = Object.fromEntries(
+    header.split(",").map((part) => part.split("=")),
+  );
+  const timestamp = Number(parts.t);
+  // Refuse anything older than 5 minutes.
+  if (Math.abs(Date.now() / 1000 - timestamp) > 300) return false;
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(`${timestamp}.${rawBody}`)
+    .digest("hex");
+  const given = Buffer.from(parts.v1 ?? "", "hex");
+  return (
+    given.length === expected.length / 2 &&
+    crypto.timingSafeEqual(given, Buffer.from(expected, "hex"))
+  );
+}
+```
+
+Use the body exactly as it arrived, before parsing the JSON. Use the whole secret, including `whsec_`.
+
+### Retries
+
+Your tool should answer with any 2xx status. If it doesn't answer within 10 seconds, can't be reached, or answers 429 or 5xx, SimplePress tries twice more over the next few seconds. Other answers, like 404, aren't retried: fix the URL and click **Send test**. Redirects aren't followed, so paste the final URL. **Send test** tries once.
+
+Webhook URLs must be public `https://` addresses. Internal network addresses, IP addresses and SimplePress addresses are refused.
+
+Managers can see the Webhooks card. Only the Owner can add, change, test or delete webhooks.
+
+<Callout type="info">
+Webhooks aren't included when a store is copied or moved. Add them again on the new store.
+</Callout>
 
 ---
 
@@ -255,7 +410,7 @@ The chat button is hidden while you're signed in, so check it in a private windo
 
 Shippo is no longer connected on this page. You now connect it in **Settings → Shipping**, in the **Shippo account** section at the top of the **Shipping labels** card. That card only appears when **Shipping labels** is switched on under **Settings → Features**. See [Connect Shippo](/docs/shipping#connect-shippo), and [Shipping labels](/docs/shipping-labels) for how to buy a label.
 
-If you open an old link to the Shippo card here, you're taken to the new place.
+If you open an old link to the Shippo card here, you're taken to the new place. When you connect Shippo, Stripe, Square or QuickBooks, finish in the same browser where you clicked **Connect**. A different browser or device fails with "Invalid or expired state parameter", and a second connect in another tab cancels the first. Click **Connect** again from the same browser.
 
 ---
 
@@ -275,7 +430,7 @@ The **API keys** card is in the **Developer** section, which only Owners see. It
 
 QuickBooks Online lets you send invoices for quote leads through your own QuickBooks company: a deposit when the customer accepts, and the final invoice after the job. SimplePress creates the customer and invoice in QuickBooks, and QuickBooks emails it. Customers pay through QuickBooks' own invoice email, so money never passes through SimplePress.
 
-**Where it is:** a **QuickBooks Online** card on **Settings → Integrations**. Owners and Managers can connect it. The card only appears when **QuickBooks Invoicing** is switched on under **Settings → Features**. See [Feature flags](/docs/feature-flags).
+**Where it is:** a **QuickBooks Online** card on **Settings → Integrations**. Only the store Owner can connect or disconnect it. Managers see it read-only, with the note "Only an owner can connect or disconnect QuickBooks." The card only appears when **QuickBooks Invoicing** is switched on under **Settings → Features**. See [Feature flags](/docs/feature-flags).
 
 ![The QuickBooks Online card showing a Sandbox badge, Connected, the company name and ID, Open QuickBooks and Disconnect buttons, and Deposit defaults](/images/integrations/quickbooks-card.png)
 
@@ -298,6 +453,8 @@ QuickBooks connections expire after about 100 days, or sooner if access is remov
 2. Sign in with your Intuit account and choose the company you invoice from.
 3. You come back to the page with a "QuickBooks connected" message.
 
+Finish in the same browser where you clicked **Connect QuickBooks**. If you open the approval link in a different browser or device, it fails with "Invalid or expired state parameter", and starting a second connect in another tab cancels the first. Just click **Connect QuickBooks** again from the same browser.
+
 If you back out you'll see "QuickBooks connection was cancelled". If something else goes wrong you'll see "QuickBooks connection failed". Try again.
 
 If a red **Environment mismatch** note shows, the connection was made in a different mode (test or live) than your store now runs in. Reconnect to fix it. Email help@generativejustice.org if it doesn't clear.
@@ -316,7 +473,7 @@ Click **Save**. You'll see "Deposit defaults saved."
 
 ### Disconnecting
 
-Click **Disconnect**, then confirm in **Disconnect QuickBooks?** Your existing invoices stay in QuickBooks and in SimplePress. You just can't send new ones until you reconnect. Your deposit settings are kept.
+Click **Disconnect**, then confirm in **Disconnect QuickBooks?** Your existing invoices stay in QuickBooks and in SimplePress. You just can't send new ones until you reconnect. Your deposit settings are kept. If you later connect a **different** QuickBooks company, invoices from the old one can't be sent, refreshed or retried, and **Open in QuickBooks** is hidden for them.
 
 For how deposit and final invoices work step by step, see [Invoices](/docs/invoices#quickbooks-invoicing).
 
@@ -324,7 +481,7 @@ For how deposit and final invoices work step by step, see [Invoices](/docs/invoi
 
 **What you can do:**
 
-- Connect, reconnect or disconnect your QuickBooks company
+- Connect, reconnect or disconnect your QuickBooks company (Owners only)
 - Set the deposit type, amount and payment window that new quotes start with
 - Open QuickBooks from the card
 

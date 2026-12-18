@@ -28,8 +28,8 @@ Every row has these controls:
 | Control | What it does |
 | ------- | ------------ |
 | **Days** | Buttons for Mon through Sun. Click a day to include it in the row. |
-| **Closed** | A switch. Turn it on for days you're shut. It clears the times for that row. |
-| **Opens** / **Closes** | The opening and closing time. They're needed unless the row is **Closed**. |
+| **Set hours** / **By appointment** / **Closed** | Choose one for the row. **Set hours** shows opening and closing times. **By appointment** is for days you only see people by booking ahead. **Closed** is for days you're shut. The last two clear the times for that row. |
+| **Opens** / **Closes** | The opening and closing time. They're only needed for **Set hours**. |
 | **Move row up** / **Move row down** | The arrows at the top right of the row. Your rows are shown in the order they're listed. |
 | **Remove row** | The red trash button at the top right of the row. |
 
@@ -38,13 +38,13 @@ To add hours:
 1. Go to **Settings → General** and scroll to **Opening hours** in the **Location & hours** card.
 2. Click **Add hours row**. A new row starts as Monday to Friday, 9:00 AM to 5:00 PM, so change the days and times to match your store.
 3. Click the days the row applies to, then set **Opens** and **Closes**.
-4. Add more rows for days with different hours. To show a closed day, add a row for it and turn on **Closed**.
+4. Add more rows for days with different hours. To show a closed day or an appointment-only day, add a row for it and choose **Closed** or **By appointment**. If you only see customers by appointment, you can put every day on one row set to **By appointment**.
 5. Check the **Shown on your site as** box to see how it will read.
 6. Click **Save changes** at the top of the page. Your hours are saved along with the rest of General Settings.
 
 ![Two rows: Monday to Saturday 9:00 AM to 5:00 PM, and Sunday set to Closed, with the Preview showing both](/images/business-hours/hours-two-rows.png)
 
-*Sunday is on its own row with **Closed** turned on. The preview shows "Sun Closed".*
+*Sunday is on its own row set to **Closed**. The preview shows "Sun Closed".*
 
 If you've never saved any hours, the list starts empty. Nothing is published until you click **Save changes**, so save once to make it real. **Reset** in the toolbar discards any unsaved changes on the whole page.
 
@@ -57,8 +57,8 @@ SimplePress checks your hours when you save and tells you what's wrong. The hour
 | Message | What to do |
 | ------- | ---------- |
 | Each row must include at least one day | Click at least one day on every row, or remove the empty row. |
-| Open time is required when the day is not closed | Fill in **Opens**, or turn on **Closed**. |
-| Close time is required when the day is not closed | Fill in **Closes**, or turn on **Closed**. |
+| Open time is required when the day is not closed | Fill in **Opens**, or choose **By appointment** or **Closed**. |
+| Close time is required when the day is not closed | Fill in **Closes**, or choose **By appointment** or **Closed**. |
 | Open time must be before close time | Pick a closing time later than the opening time. See [no overnight hours](#what-opening-hours-cant-do). |
 | Mon appears in more than one row (rows 1 and 2) | A day can only belong to one row. Remove it from one of the rows. |
 
@@ -74,7 +74,7 @@ The duplicate-day message names the day and the two rows it's on, such as "Tue a
 
 ### On your contact page
 
-On the Default template, your hours appear in an **Hours** card on your **Contact** page, next to cards like Email, Phone and Visit. It only appears once you've saved hours. A row you marked **Closed** reads "Closed".
+On the Default template, your hours appear in an **Hours** card on your **Contact** page, next to cards like Email, Phone and Visit. It only appears once you've saved hours. A row you marked **Closed** reads "Closed", and a row marked **By appointment** reads "By appointment".
 
 ![The Contact page info cards on the Default template: Email, Phone, Visit and Hours](/images/business-hours/contact-hours-card.png)
 
@@ -92,7 +92,7 @@ Your hours can also be shared with search engines, so they can show them in resu
 | **Service area** | Yes, along with your city, state and phone (never your street address). |
 | **Storefront** | Yes, along with your full address and phone. |
 
-Days you mark **Closed** are left out of what search engines read, rather than being listed as closed. Hours also count toward your search readiness score. See [SEO](/docs/seo).
+Days you mark **Closed** or **By appointment** are left out of what search engines read, rather than being listed. If every day is by appointment, no hours are sent to search engines. Hours also count toward your search readiness score. See [SEO](/docs/seo).
 
 ---
 
@@ -117,7 +117,7 @@ If you offer in-store pickup, customers see your opening hours at checkout and i
 | ------- | --------- |
 | Add as many rows as you need. | Use the same day on two rows. |
 | Group days that share hours into one row. | Add a holiday or one-off date. |
-| Mark days as **Closed**. | Enter hours that run past midnight. |
+| Mark days as **Closed** or **By appointment**. | Enter hours that run past midnight. |
 | Reorder rows with the arrows. | Show an "open now" badge. |
 | Share your hours with search engines. | Have hours convert to the viewer's time zone. |
 

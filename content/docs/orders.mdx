@@ -14,8 +14,9 @@ From an order you can:
 - let a local pickup customer know their order is ready;
 - issue a full or partial refund;
 - cancel it, with or without returning the items to stock;
-- print a packing slip or an invoice;
-- keep a private note about it.
+- print a packing slip or a printable invoice;
+- keep a private note about it;
+- manage a buyer's downloads, links and codes, and mark a "pay another way" order as paid. See [Digital products](/docs/digital-products).
 
 The order list and everything above it are covered below, in the order you'll usually need them.
 
@@ -112,7 +113,7 @@ Each order carries three separate statuses. The **status** is the big picture. *
 | Status | What it means |
 | ------ | ------------- |
 | **Open** | The order still needs something from you, usually shipping or a payment. |
-| **Completed** | The order is paid **and** fully fulfilled. SimplePress sets this for you. You never pick it by hand. |
+| **Completed** | The order is paid **and** fully fulfilled. SimplePress sets this for you. You never pick it by hand. An order has to be marked paid before it can be completed. |
 | **Cancelled** | You cancelled the order. |
 | **Refunded** | The full amount has been refunded. |
 
@@ -125,6 +126,10 @@ Each order carries three separate statuses. The **status** is the big picture. *
 | **Failed** | The payment didn't go through. Stripe sets this. |
 | **Refunded** | The full amount has been refunded, or the customer won a dispute (even one for part of the order). |
 | **Disputed** | The customer has disputed the card payment. Stripe sets this, and sets it back to Paid or Refunded when the dispute closes. While it's disputed, the refund and fulfillment buttons are hidden. See [Disputes](/docs/payments-and-payouts#disputes). |
+
+#### Orders awaiting payment (digital products)
+
+If you sell digital products without Stripe, an order starts as **Awaiting payment** until you click **Mark as paid** on it. A buyer who never pays gets a reminder on day 3, and the order is cancelled on day 7. See [Digital products](/docs/digital-products#pay-another-way).
 
 ### Fulfillment status
 
@@ -147,7 +152,7 @@ Click **View** on any row to open the order.
 **Along the top:**
 
 - The order date, plus a **Payment:** badge and a **Fulfillment:** badge. **Pickup**, **Local delivery**, **Oversold** and **Subscription** badges appear when they apply. The Subscription badge links to the subscription.
-- Buttons for **Packing slip**, **Invoice** and **More options**.
+- Buttons for **Packing slip**, **Printable invoice** and **More options**. On an unpaid order there's also **Bill with an invoice** (see [Billing an order with an invoice](#billing-an-order-with-an-invoice)).
 
 <Callout type="info">
 The order page's title shows the order number (for example "Order #1030"), the same number used in the Orders list, on the packing slip and invoice, and in your customer's emails.
@@ -162,9 +167,12 @@ The order page's title shows the order number (for example "Order #1030"), the s
 - The card for getting the order to the customer: **Mark as Fulfilled** for shipping orders, **Ready for pickup** for pickup orders, or **Mark as Delivered** for local delivery orders. It only appears once the order is paid. While Shippo is connected, the shipping version folds into an **Enter tracking manually instead** button.
 - **Shipments**: each package sent so far, once the order has any. See [Shipments](#shipments).
 
+- **Digital access**: on an order with digital items. It lists each file, link and code the buyer has, with its status and terms. Use it to turn access off or on, reset the download count, add days, resend the email, replace the buyer's download link, or deliver an item you make yourself. A line shows **Waiting on you** (you still need to deliver it) or **Waiting for codes** (you ran out of codes, and the buyer gets theirs when you add more). Staff can't see this card. See [Digital products](/docs/digital-products#managing-an-orders-access).
+
 **On the right:**
 
 - **Order status**: the status (Open, Completed and so on) and a short hint about what's next.
+- **Mark as paid** (at the top, on an order that's **Awaiting payment** from a buyer who is paying another way): confirms the money arrived. A box shows the amount and warns you if you don't have enough codes. The buyer then gets their downloads by email. See [Digital products](/docs/digital-products#pay-another-way).
 - **Payment**: right under Status. It shows the payment status, the **Method** (Card, Cash, Check or Manual), the refund reason if there is one, the Stripe **Payment ID** for card payments, and the refund button.
 - **Customer information**: name, email and phone (if given). Tap the email to write to them, or the phone number to call.
 - **Pickup location** for pickup orders.
@@ -181,7 +189,7 @@ When a customer builds a product with [product options](/docs/product-options), 
 - **Order detail.** Under each item in **Order items**, every group is listed with the customer's picks, such as "Charms: Heart (included), Star" and "Engraving: “AB”", with the add-on price for each.
 - **Fulfillment.** The **Mark as Fulfilled** card lists the same lines without prices, so you know what to pack.
 - **Packages.** Once an order has packages, each package's contents read like "Charm Necklace (Gold) [Chain: Gold · Charms: Heart, Star]".
-- **Printing.** The **Invoice** shows the options with prices. The **Packing slip** shows them without prices.
+- **Printing.** The **Printable invoice** shows the options with prices. The **Packing slip** shows them without prices.
 - **Emails.** The order confirmation to your customer and the **New Order** alert to you list each item's choices as "Group: value +$X".
 
 ![The Order Items card of an order, with a Charm Necklace line listing Chain: Rose gold chain +$6.00, Charms: Heart (included), Moon +$12.00 and Engraving: “Amy” +$5.00 under the item name, with the line total of $65.00 and the subtotal, shipping, tax and total below](/images/orders/order-item-options.png)
@@ -456,22 +464,35 @@ Editing the address only updates the order in SimplePress. It doesn't change a l
 
 ## Printing a packing slip or invoice
 
-Click **Packing slip** or **Invoice** at the top of an order. Each opens a printable page with **Back to order** and **Print** buttons.
+Click **Packing slip** or **Printable invoice** at the top of an order. Each opens a printable page with **Back to order** and **Print** buttons.
 
 ![A packing slip for order #1043 with the store's logo and address, a Ship To address, a Customer block, and an Item / SKU / Qty table](/images/orders/packing-slip.png)
 
 *The packing slip leaves out prices, so it's safe to put in the box.*
 
-| What it shows | Packing slip | Invoice |
+| What it shows | Packing slip | Printable invoice |
 | ------------- | :----------: | :-----: |
 | Your logo, name, address and contact details | Yes | Yes |
 | **Ship to** address (or **Pickup order** for pickup, or **Local delivery to** for local delivery) | Yes | Yes |
 | Items with **SKU** and **Qty** | Yes | Yes |
 | **Unit price** and line **Total** | No | Yes |
-| Payment status, and subtotal, discount, shipping, tax and total | No | Yes |
-| **Refunded** and **Amount due** lines | No | Yes, when there's been a refund |
+| Payment status in plain words ("Awaiting payment", "No payment required"), and subtotal, discount, shipping, tax and total | No | Yes |
+| **Refunded** and **Net paid** lines | No | Yes, when there's been a refund |
 
-The **Invoice** here is a printable receipt for this order. To send a bill a customer pays online, see [Invoices](/docs/invoices).
+The **Printable invoice** is a printable receipt for this order. It isn't a real invoice that you send and record payments on. For that, see below.
+
+---
+
+## Billing an order with an invoice
+
+On an order that's still waiting on payment, click **Bill with an invoice** to create a draft [invoice](/docs/invoices#bill-an-order-with-an-invoice) with the order's items, shipping, discount and tax, so the totals match.
+
+- One invoice per order at a time. To make another, cancel the first.
+- On a "Pay another way" order, creating the invoice stops the order's own expiry and payment reminders.
+- When the invoice is paid in full with recorded payments, the order is marked **Paid** automatically. Stock, rewards points and customer totals update as if you'd marked it paid yourself, and digital items are delivered. Deleting a payment later doesn't un-pay the order.
+- Refunded, cancelled, already-paid and in-person Square orders are skipped. Use **Mark as paid** on the order instead.
+
+The order page shows **Billed on INV-(number)** once an invoice exists.
 
 ---
 
@@ -495,7 +516,7 @@ After saving, you land on the new order.
 | **Delivery** | **Method**: "Ship to customer", "Local delivery" or "In-store pickup". Under it, a note explains the choice: for local delivery it reads "Local delivery orders should carry the address you'll drive to."  **Order date**: leave it blank for today, or pick an earlier date to backdate a sale. |
 | **Shipping address** | Optional, for shipping and local delivery orders (the card is called **Delivery address** for local delivery). Click **Add address**. Recipient Name defaults to the customer's name. |
 | **Notes** | **Internal notes**, visible to admins only (up to 2,000 characters). |
-| **Payment & Fulfillment** | **Payment**: Pending, Paid, Failed or Refunded. **Payment method**: Card, Cash or Check, or leave it on "Manual (default)". **Fulfillment**: Unfulfilled, Fulfilled or Partially Fulfilled. The order status is worked out from these. |
+| **Payment & Fulfillment** | **Payment**: Pending, Paid or Failed. There's no Refunded choice here, so record refunds from the order's refund action after you save. **Payment method**: Card, Cash or Check, or leave it on "Manual (default)". **Fulfillment**: Unfulfilled, Fulfilled or Partially Fulfilled. The order status is worked out from these. |
 | **Additional charges** | Flat **Shipping**, **Tax** and **Discount** amounts in dollars. Tax isn't calculated for you on manual orders. |
 | **Order items** | Click **Add item**, then search "Search by name, SKU, or variant…". Pick a variant if the product has them, and set the **Quantity**. Prices fill in from your catalog. If the product has [options](/docs/product-options), the **Choose options** dialog opens right away (see below). Or click **Enter subtotal directly** to type one amount instead of listing items, and **Select items instead** to switch back. |
 
@@ -514,7 +535,7 @@ Prices are checked again when you save the order, so they follow your current op
 **Good to know:**
 
 - **Stock, the customer's order history totals and rewards points change when the order is Paid.** That happens either when you save it as Paid, or later, when you switch it from Pending to Paid with **More options → Override status → Payment status → Paid**.
-- Saving creates a customer from the name and email, or updates the existing customer with that email. See [Customers](/docs/customers).
+- Saving creates a customer from the name and email, or uses the existing customer with that email. It doesn't change the name already saved on their customer record. See [Customers](/docs/customers).
 - Manual orders show up in the Orders list with everything else. The Payment card's **Method** tells you how it was paid.
 
 ---
@@ -572,6 +593,9 @@ The order isn't paid yet. Once you've been paid, use **More options → Override
 
 **I marked an order fulfilled by mistake. How do I undo it?**
 **More options → Override status → Fulfillment status → Unfulfilled**. The fulfillment form comes back. The customer has already had their email, so let them know if anything changed.
+
+**Can I send a customer a real invoice for an order?**
+Yes, on an unpaid order click **Bill with an invoice**. See [Billing an order with an invoice](#billing-an-order-with-an-invoice).
 
 **Can I edit the items or prices on an order after it's placed?**
 No. Refund the difference for a price change. For a different item, cancel and create a new manual order.

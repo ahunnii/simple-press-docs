@@ -190,8 +190,20 @@ A few moments later they get the **Order Confirmation** email with their items, 
 - If you mark the order fulfilled without tracking, they get an **Order Fulfilled** email.
 - For pickup orders, they get a **Ready for Pickup** email when you mark the order ready.
 - For local delivery orders, when you mark the order delivered and choose to send the email, they get the usual fulfilled email, letting them know it was delivered.
+- When [Product reviews](/docs/reviews) is on, the Order Shipped, Order Fulfilled and Order Delivered emails also list up to three of the products they bought, each linking to that product's reviews, with a short "tell us what you think" note. Leaving a review needs a shopper account.
 
 See [Orders](/docs/orders) for how to do each of these on your side.
+
+### Digital orders
+
+If an order has digital items, the confirmation page has a **Your downloads** block with a **Go to my downloads** button, and the email has a **View your downloads** button. The link opens a private page with a **Download** or **Open link** button for each file and link, and codes shown with a **Copy** button. Nothing is used up until they click a button.
+
+- **At checkout**, digital items need a tick box: "I understand digital items are delivered online and are final sale once accessed." A cart with only digital items skips the address step and asks for a country, plus a ZIP code in the US.
+- **Signed-in shoppers** with a verified email also see a **Downloads** tab in their account.
+- **Guests** can find the link again with the order lookup below.
+- **If you sell without Stripe**, shoppers place the order, see how to pay, and get their downloads after you mark the order paid. Unpaid orders get a reminder on day 3 and are cancelled on day 7.
+
+See [Digital products](/docs/digital-products#what-buyers-see).
 
 ---
 
@@ -206,11 +218,26 @@ Shoppers create an account from the sign-in or account link in your site header,
 - a password (at least 8 characters), and
 - a checkbox agreeing to SimplePress's Terms of Service and Privacy Policy.
 
-They then get a **Verify your email** message. They can't sign in until they click the link in it. The link works for one hour. They can resend it from the waiting screen, or by trying to sign in, which takes them back to that screen. Once they click the link, they're signed in.
+They then get a **Verify your email** message. They can't sign in until they click the link in it. The link works for one hour. They can resend it from the waiting screen, or by trying to sign in, which takes them back to that screen.
+
+Clicking the link signs them in on that device and opens an **Email verified** page with a **Continue** button back to your store. If the link is too old or was already used, the page says "This link has expired or was already used" and offers **Sign in** instead.
+
+Many shoppers sign up on a computer and open the email on their phone. That works fine. The phone is signed in, and the waiting screen on the computer changes to **Email verified** on its own a few seconds later, with a **Sign In** button. They sign in there with the password they just chose.
 
 <Callout type="info" title="One account, every SimplePress store">
 A shopper's account is a SimplePress account, not one just for your store. If they already shop at another SimplePress store, they can sign in with the same email and password. That's also why the password reset email says "Reset your SimplePress password."
 </Callout>
+
+### If They Already Have an Account
+
+A shopper who already has a SimplePress account (from your store or any other) sometimes signs up again instead of signing in. The sign-up form never says "this email is taken". If it did, anyone could type in addresses to find out who shops on SimplePress. So they see the same **Verify your email** screen as everyone else.
+
+Instead of a verification link, SimplePress emails that address **You already have a SimplePress account**. The email has a **Sign in** button and a **Set a new password** link that works for one hour. Only the person who owns the inbox sees it.
+
+- The password they typed on the sign-up form isn't saved. Their old password still works until they set a new one.
+- If they never verified the first time, setting a new password from that email also verifies their email.
+- The email goes out at most once every 15 minutes per address. Signing up again a minute later doesn't send a second one.
+- The waiting screen's **Not seeing it?** list says the same thing, so shoppers who never open the email still know to sign in or reset their password.
 
 ### Signing In and Forgotten Passwords
 
@@ -223,7 +250,6 @@ Sign-up, sign-in and **Forgot password** are protected by Google reCAPTCHA, whic
 | "We couldn't verify your browser. Wait a moment and try again — if it keeps happening, a browser extension or network filter may be blocking reCAPTCHA." | The check didn't run. It's usually still loading or being blocked. |
 | "We couldn't verify this request. Please try again, or contact support if the problem continues." | Google turned the attempt down. A retry often works. |
 | "That email and password don't match an account." | A typo, or they signed up with a different email. |
-| "An account with this email already exists. Try signing in instead." | They've already signed up. |
 | "Too many attempts. Wait a minute and try again." | Too many tries in a row. They wait a minute. |
 | "Something went wrong on our end. Please try again." | A temporary problem. Retry in a moment. |
 
@@ -245,6 +271,7 @@ Once signed in, shoppers have an account area with these tabs. Tabs tied to a fe
 | ---------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | **Orders**       | Orders is on                     | See every order with its number, date, status, and total. Open one to see items, totals, tracking links, and the shipping address |
 | **Address Book** | Always (some templates hide it while Checkout is off) | Add, edit, and delete shipping addresses, and choose a default to use at checkout                                               |
+| **Downloads**    | Digital products is on, or they already bought something digital | See the files, links and codes they've bought. Their email must be verified to see this tab |
 | **Subscriptions**| Product Subscriptions is on      | See their subscriptions and the next delivery date, and open the manage page for each one                                       |
 | **Invoices**     | Invoices is on                   | See invoices you've sent them, with status and balance due, and open each one                                                    |
 | **Rewards**      | Rewards Program is on            | See their points balance, ways to earn, rewards they can redeem, and their codes                                                |
@@ -362,7 +389,7 @@ Some things to know:
 
 ## Invoices
 
-When you send an invoice by email, your customer gets a secure link to view it. They don't need to sign in. The invoice page shows the line items, totals, how much is paid and still owed, and how to pay with each method you accept, with copy buttons for account details. Signed-in customers also see their invoices on the **Invoices** tab. See [Invoices](/docs/invoices) for what each invoice email contains.
+When you send an invoice by email, your customer gets a secure link to view it. They don't need to sign in. The invoice page shows the line items, totals, how much is paid and still owed, and how to pay with each method you accept, with copy buttons for account details. Signed-in customers also see their invoices on the **Invoices** tab, once they've verified their email. The Animated Bamboo, Elegant and Modern templates have an **Invoices** link in the account menu too. The invoice page has **Download PDF** and **Print** buttons. Invoice and reminder emails attach a PDF too. If you've left automatic reminders on, they're also emailed a reminder before and after the due date. See [Invoices](/docs/invoices) for what each invoice email contains.
 
 ---
 
@@ -380,13 +407,14 @@ Your **Contact** page has a form that emails you directly. When you hit Reply, y
 
 ## Marketing Emails
 
-When you turn on **Email Marketing**, shoppers get three ways to hear from you, and always a way to stop.
+When you turn on **Email Marketing**, shoppers get four ways to hear from you, and always a way to stop.
 
 ### How shoppers join
 
 - **At checkout.** An unticked box reads **Email me news and offers from** your store name. It sits directly above the pay button on the checkout page (**Continue to Payment** on the Default template), on every template. The subscription sign-up page (`/subscribe`) has it too, above **Continue to secure checkout**.
 - **With a newsletter form.** Some templates have a sign-up form: Elegant (on the homepage and the blog page) and Wealth (in the footer, asking for first name, last name and email). Sledge, Glove and Default don't have one. Under every form is a short note: "We'll email you a link to confirm. Unsubscribe anytime." and a **Privacy policy** link. The link goes to your own privacy policy when you've published one, and to SimplePress's otherwise.
-- **From their account.** The **Marketing Emails** switch on the **Preferences** tab, next to the sentence "Receive news, promotions, and updates from [store]." When they flip it, they see "You're now subscribed to marketing emails." or "You've unsubscribed from marketing emails." The switch keeps working even if you turn Email Marketing off.
+- **From their account.** The **Marketing Emails** switch on the **Preferences** tab, next to the sentence "Receive news, promotions, and updates from [store]." When they flip it, they see "You're now subscribed to marketing emails." or "You've unsubscribed from marketing emails." The switch keeps working even if you turn Email Marketing off. A signed-in shopper who hasn't ordered yet can subscribe here too, as long as their email is verified. If it isn't, they see a **Send verification email** button.
+- **From your sign-up page.** Every store has one at `/newsletter`. Add it to your menu or footer so visitors can find it. See [Sign-up page](/docs/email-marketing#sign-up-page).
 
 If Email Marketing is off, the checkout box isn't shown. Elegant's sign-up form says "Newsletter sign-ups aren't open yet — thanks for your interest, and please check back soon." and Wealth's shows a short "coming soon" message.
 
@@ -396,7 +424,9 @@ Signing up with a form is a two-step process, so nobody can be added by someone 
 
 1. After the shopper enters their email, the form says "Check your inbox to confirm your subscription." If someone tries too many times, they see "Too many attempts. Please try again in a little while."
 2. They get an email with the subject **Confirm your subscription to** your store name. The heading is "Confirm your subscription". It says "Someone asked to get news and offers from [store] at this email address. Click the button below to confirm it was you." and has a **Confirm subscription** button. At the bottom: "This link expires in 7 days. If you didn't sign up, you can ignore this email and you won't be subscribed."
-3. The button opens a page on your site: "Confirm your subscription to [store]" and "Press the button to get news and offers from [store] at [email]." They press **Confirm subscription** again and see "You're subscribed" and "Thanks! You'll now get news and offers from [store]. You can unsubscribe from any email we send."
+3. The confirmation email uses your [email style](/docs/email-marketing#your-email-style). The button opens a page on your site: "Confirm your subscription to [store]" and "Press the button to get news and offers from [store] at [email]." They press **Confirm subscription** again and see "You're subscribed" and "Thanks! You'll now get news and offers from [store]. You can unsubscribe from any email we send." A **Back to** your store name button takes them to your homepage. If you've turned on the [welcome email](/docs/email-marketing#welcome-email), they get it now.
+
+If a link is old or broken, the page says so and has a **Sign up again** button.
 
 Until they press that button, they're not on your list. If they unsubscribe after asking for the email, the old link no longer works.
 
@@ -454,7 +484,7 @@ For the setup side, see [Analytics](/docs/analytics#cookie-banner-and-your-visit
 
 ## Emails Your Customers Receive
 
-Every customer email shows your logo (or your business name, if you haven't added a logo). It comes from "*Your Business* via SimplePress", and replies go to the **Owner email** in your General settings (invoice, form, and quote emails use your **Support email** instead). The two sign-in emails, **Verify your email** and **Reset your password**, are the exception: they have no reply address, so replies don't reach you.
+Every customer email shows your logo (or your business name, if you haven't added a logo). It comes from "*Your Business*", and replies go to the **Owner email** in your General settings (invoice, form, and quote emails use your **Support email** instead). The two sign-in emails, **Verify your email** and **Reset your password**, are the exception: they come from "*Your Business* via SimplePress", because they're about the shopper's SimplePress account, and they have no reply address, so replies don't reach you.
 
 You can preview most of these emails, and change the subject line and opening paragraph of many of them, under **Settings → Customer emails** in your admin. See [Email Preview](/docs/email-preview).
 
@@ -476,8 +506,8 @@ You can preview most of these emails, and change the subject line and opening pa
 | **Subscription paused, resumed, or skipped** | A subscription is paused, resumed, or a delivery is skipped                                 | No                                                                                      |
 | **Subscription cancelled**              | A subscription ends for any reason                                                               | No                                                                                      |
 | **Manage your subscriptions**           | A shopper asks for their links on `/subscriptions/manage`                                        | No                                                                                      |
-| **Invoice**                             | You send an invoice by email                                                                     | Yes, choose **Mark as sent without emailing** instead                                   |
-| **Invoice reminder**                    | You click **Send reminder** (never automatic)                                                    | Only sent when you click it                                                             |
+| **Invoice**                             | You send an invoice by email (a PDF is attached)                                                 | Yes, choose **Mark as sent without emailing** instead                                   |
+| **Invoice reminder**                    | You click **Send reminder**, or automatically before and after the due date                      | Yes, turn off **Email customers automatic reminders** or pause one invoice                                      |
 | **Invoice payment receipt**             | You record a payment and tick **Email receipt to customer**                                      | Yes, leave that box unticked                                                            |
 | **Invoice cancelled**                   | You cancel an invoice and choose to notify the customer                                          | Yes, untick **Email the customer that this invoice was cancelled**                      |
 | **Your reward code**                    | A shopper redeems points for a reward                                                            | Only by turning off the **Rewards Program**                                             |
@@ -568,6 +598,11 @@ Sign in, go to **Preferences**, and click **Request account deletion**, or just 
 		title="Subscriptions"
 		description="Set up recurring deliveries and manage subscribers."
 		href="/docs/subscriptions"
+	/>
+	<Card
+		title="Digital Products"
+		description="Sell files, links, and codes, and manage buyers' access."
+		href="/docs/digital-products"
 	/>
 	<Card
 		title="Email Preview"

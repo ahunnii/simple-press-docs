@@ -94,6 +94,38 @@ The old **Placement** card is gone. A note at the bottom of this page links to *
 
 ---
 
+## Use a Donorbox Form
+
+Already use [Donorbox](https://donorbox.org), or want features like monthly giving? You can show your Donorbox form on your Donate page instead of the card form.
+
+1. Make a donation form in your Donorbox account.
+2. Go to **Settings → Donations** and find the **Donation form** card.
+3. Under **Paste your form link or embed code**, paste your Donorbox form link (for example `https://donorbox.org/your-campaign`) or the embed code Donorbox gives you. SimplePress keeps only the form's ID and ignores the rest.
+4. A line like **Form: your-campaign** appears with an **Open it in a new tab** link. Click it to check it's the right form.
+5. Click **Save changes**.
+
+**Photo:** The Donation form card with a Donorbox link pasted in and the "Form:" line showing under the box.
+
+Your Donorbox form now replaces the card form on the Donate page. Venmo and Cash App still show below it. Under the form, a **Having trouble? Give on Donorbox →** link opens Donorbox's own page for anyone whose browser blocks the form.
+
+If your link isn't accepted, an error shows under the box. Use the link to your campaign's page or the embed code from Donorbox's **Embed** option.
+
+### What to know before you use it
+
+- **It's free to start.** Donorbox's Standard plan costs nothing. Donorbox takes a fee from each gift, and donors can choose to cover it. Check Donorbox for current rates.
+- **Gifts aren't tracked here.** Gifts made through the Donorbox form show up in your Donorbox account. They don't appear in your **Donations** list, your dashboard totals, or **Finances**.
+- **Donors see Donorbox's thank-you,** not your SimplePress thank-you message.
+- **The card form is cheaper.** SimplePress's own card form only has Stripe's fees. If you don't need Donorbox's features, it's the less expensive choice.
+- **Your Privacy Policy mentions it.** Donorbox collects what donors type in the form. See [Privacy Policy Warnings](/docs/pages-and-policies#privacy-policy-warnings).
+
+The **no way to pay yet** warning counts a Donorbox form as a way to pay.
+
+### Go back to the card form
+
+In the **Donation form** card, click **Remove form**, then **Save changes**. The card form returns on your Donate page if Stripe is connected.
+
+---
+
 ## Where the Donate Link Shows Up
 
 When a switch is on, the link is added to the end of your header menu or to the end of your footer links. This happens even if you've saved your own menu or footer links in **Site Setup → Header & footer**. It's the last item in the phone menu too.
@@ -262,6 +294,9 @@ Yes. Add a Venmo username, a Cash App cashtag, or both. The page then shows only
 
 **Why does Stripe's button say "Donate" when I chose Tip?**
 Stripe only offers a few button wordings, and "Donate" is the closest one. Everything SimplePress controls uses your label.
+
+**Can I use Donorbox instead of the card form?**
+Yes. See [Use a Donorbox Form](#use-a-donorbox-form). Gifts made that way are tracked in Donorbox, not in SimplePress.
 
 **Can someone give more than $10,000?**
 Not through the page. For larger gifts, have the donor contact you directly.

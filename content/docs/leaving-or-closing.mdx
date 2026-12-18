@@ -27,8 +27,8 @@ Only SimplePress can change a store's state. There's no switch for it in your ad
 
 A suspended store can be made active again at any time, and everything comes back as it was. Changing a store's state doesn't delete anything by itself. But SimplePress doesn't promise to keep your data, so don't count on it being there later. See [Back up regularly](#back-up-regularly).
 
-<Callout type="warn" title="Subscriptions keep billing">
-  Suspending or closing a store **doesn't cancel your customers' subscriptions**. They live in your Stripe account, so Stripe can keep charging customers until you cancel them. See [Subscriptions](/docs/subscriptions).
+<Callout type="warn" title="Subscriptions and closing">
+  When a store is **closed**, its subscriptions are cancelled at the end of their current billing period. Customers aren't charged again, and they get the normal cancellation email when the period ends. Customers can still open the **manage** link from their emails to cancel earlier. **Suspending** a store doesn't cancel anything, and subscriptions live in your Stripe account, so Stripe can keep charging customers until they're cancelled. See [Subscriptions](/docs/subscriptions).
 </Callout>
 
 ---
@@ -58,7 +58,7 @@ You can't close your store yourself from the admin. To leave SimplePress, email 
 1. **Download your site.** Go to **Settings → Data & export** and click **Download your site**. Keep the ZIP somewhere safe. See [Download Your Site](/docs/data-and-export).
 2. **Tell your customers.** Let them know where to find you next. A [banner](/docs/banner-and-popup) or an email works well.
 3. **Finish open orders.** Ship or refund anything still waiting. See [Orders](/docs/orders).
-4. **Cancel subscriptions.** Cancel each active subscription from **Subscriptions**, or your customers can keep being charged. Turning the Subscriptions feature off is not enough. See [Subscriptions](/docs/subscriptions).
+4. **Cancel subscriptions.** Cancel each active subscription from **Subscriptions** so your customers aren't charged again. Closing your store cancels them at the end of their current billing period, but cancelling them yourself first is cleaner. Turning the Subscriptions feature off is not enough. See [Subscriptions](/docs/subscriptions).
 5. **Settle invoices.** Collect payment for, or cancel, any outstanding invoices. See [Invoices](/docs/invoices).
 6. **Close your store to visitors (optional).** Turn on [Maintenance Mode](/docs/maintenance-mode) to stop new orders while you wrap up. You keep your admin while it's on.
 7. **Move your domain.** When your new site is ready, point your domain at it. Give your next host the **redirects.csv** from your download so old links to your site keep working.
@@ -104,7 +104,7 @@ When SimplePress turns it off, your store and admin come back as they were. You 
 | ------- | --------- |
 | Download your whole site any time while your store is active. | Download your site yourself once the store is suspended or closed. |
 | Ask SimplePress for a copy of a suspended or closed store. | Suspend, close or reopen a store yourself. |
-| Keep your Stripe account, payouts, domain and content if you leave. | Rely on suspension or closing to cancel subscriptions. |
+| Keep your Stripe account, payouts, domain and content if you leave. | Rely on suspension to cancel subscriptions. (Closing cancels them at the end of the billing period.) |
 | Ask us to close your store by email. | Use your admin while your store is suspended or closed, or during platform-wide maintenance. |
 
 ---

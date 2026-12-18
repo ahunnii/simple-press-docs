@@ -7,6 +7,76 @@ This page highlights **documentation** changes and **product** milestones we sur
 
 For release-level detail on the SimplePress codebase, you can also watch [GitHub releases](https://github.com/ahunnii/simple-press/releases).
 
+## 2026-12-18
+
+- **Product:** Custom domains use two DNS records now: an **A record** with the name `@`, and a **CNAME record** with the name `www` that points to your domain. Settings → Domain and the Setup Guide have a copy button beside each value, and **Where did you buy your domain?** shows steps for Namecheap, or the two records for any other company. A new Namecheap guide with pictures walks through the steps.
+- **Docs:** [Custom Domain](/docs/domain), [Connect your domain](/docs/domain-guides), [Namecheap](/docs/domain-guides/namecheap), [Launch Checklist](/docs/launch-checklist) and [Glossary](/docs/glossary) were updated to match.
+
+## 2026-12-17
+
+- **Product:** Invoices can remind customers for you. With **Email customers automatic reminders** on in **Settings → Invoices → Reminders** (on by default), invoices you emailed get a reminder 3 days before the due date, on the due date, then weekly up to 3 times while unpaid. A customer gets at most one reminder email in any 24 hours, counting the invoice email and reminders you send yourself. Pause or resume them on any invoice. Automatic reminders count toward your invoice email limits.
+- **Product:** Invoices have PDFs. The invoice and reminder emails attach one, owners can **Download PDF** on any sent invoice, and customers get a **Download PDF** button next to **Print**. Names and addresses in non-Latin scripts may not display correctly in the PDF yet.
+- **Product:** **Duplicate** copies an invoice into a new draft, from the invoice page or the list's **⋮** menu.
+- **Product:** A quote has an **Invoices** card with **Create invoice**, prefilled with the customer and the quote amount. All invoices for a quote, QuickBooks ones included, can't add up to more than the final quote.
+- **Product:** An unpaid order has **Bill with an invoice**, which creates a draft invoice with the order's items, shipping, discount and tax. When the invoice is paid in full, the order is marked paid automatically and stock, rewards points, customer totals and digital delivery follow. The order's printable document is now called **Printable invoice**, and invoices show where they came from (**From quote** or **For order**).
+- **Docs:** [Invoices](/docs/invoices#automatic-reminders), [Orders](/docs/orders#billing-an-order-with-an-invoice), [Quote Calculators](/docs/quote-calculators#a-quotes-page), [What Your Customers See](/docs/for-your-customers#invoices), [Troubleshooting](/docs/troubleshooting) and the [Glossary](/docs/glossary) were updated to match.
+
+## 2026-12-16
+
+- **Product:** Invoices have a **Reset link** button on sent, paid and cancelled invoices. The customer's current link stops working right away, including links in emails already sent. Use **Copy link** to share the new one, or send a reminder if the invoice is unpaid. It's handy when an invoice went to the wrong email address, and it shows as "Link reset" in invoice activity.
+- **Product:** Only the store Owner can change payment details (bank, Zelle, Venmo, Cash App and other **Other ways to pay**) and connect or disconnect QuickBooks. Managers see them read-only, and can still pick saved methods on an invoice, send invoices and record payments.
+- **Product:** A store can send about 60 invoice emails an hour and 300 a day (invoices, reminders and receipts together). Payment dates can't be in the future. **Paid, last 30 days** and the weekly summary's collected total count exactly 30 and 7 days, including today. Overdue alerts arrive reliably, with up to 50 invoices per email and the rest in a follow-up.
+- **Product:** A cancelled invoice no longer shows a **Balance due** line, and the cancellation reason only goes in the optional cancellation email. Customers on most templates have an **Invoices** link in their account menu, and invoices in a customer's account appear once their email is verified. Link-preview bots no longer mark an invoice as Viewed (best effort).
+- **Product:** QuickBooks invoicing is safer. After you switch to a different QuickBooks company, invoices from the old one can't be sent, refreshed or retried. If an invoice is created but its email fails, you're told to use **Send** instead of trying again, which used to create a duplicate. Without QuickBooks Payments the invoice is still created, with a note that card and bank payment aren't available. Customers with the same name but different emails are no longer merged. Invoices tied to a quote can't add up to more than the final quote total.
+- **Product:** Finish connecting Stripe, Square, QuickBooks or Shippo in the same browser where you clicked **Connect**. A different browser or device now fails with "Invalid or expired state parameter", and a second connect in another tab cancels the first. Click **Connect** again from the same browser.
+- **Product:** Subscriptions: when a store is closed, its subscriptions are cancelled at the end of the current billing period, with no further charges and the normal cancellation email. Customers can always open the manage link and cancel, even if the store is suspended or closed. A late "payment failed" notice no longer re-opens a cancelled subscription or sends "update your card" after a successful retry. A refund made in the Stripe Dashboard right after a renewal is always recorded on the order.
+- **Product:** Manual orders no longer offer **Refunded** as a payment status (use the order's refund action), an order has to be marked paid before it can be completed, and creating an order for an existing customer no longer changes the name on their record. The printed order invoice shows plain payment statuses and **Net paid** after a refund.
+- **Docs:** [Invoices](/docs/invoices#reset-a-link), [Integrations](/docs/integrations#quickbooks-online), [Team & Roles](/docs/team-and-roles), [Payments & Payouts](/docs/payments-and-payouts#connecting-stripe), [Shipping Labels](/docs/shipping-labels), [Subscriptions](/docs/subscriptions), [Leaving or Closing](/docs/leaving-or-closing), [Orders](/docs/orders) and [Troubleshooting](/docs/troubleshooting) were updated to match.
+
+## 2026-12-11
+
+- **Product:** You can show a Donorbox form on your Donate page. In **Settings → Donations**, the new **Donation form** card takes your Donorbox link or embed code and replaces the card form with it. Venmo and Cash App still show, and **Remove form** brings the card form back. Gifts made through Donorbox are tracked in your Donorbox account, not in your Donations list, dashboard or Finances.
+- **Product:** Your Privacy Policy has a new **Forms and Booking Providers** section, and a warning appears when a provider you use isn't mentioned.
+- **Product:** The booking embed box on a service shows **Recognized: Vagaro** (or Calendly, Acuity Scheduling or Square Appointments), or an **Unrecognized site** note. Recognized sites' booking windows allow payment and sign-in pop-ups, so deposits and wallet pay can work inside the page. Clicks to them count as booking starts in analytics.
+- **Docs:** [Donations & tips](/docs/donations#use-a-donorbox-form) has a new Donorbox section, [Services](/docs/services#recognized-booking-sites) covers recognized booking sites, and [Pages & Policies](/docs/pages-and-policies#privacy-policy-warnings) and the [Glossary](/docs/glossary) were updated.
+
+## 2026-12-08
+
+- **Product:** Quote calculators can price part of a job from a partner's rate sheet. Open **Partner pricing** in the builder to choose the rate sheet, the move size, the From and To cities, partner add-ons and the formula variables. Visitors still see one price, and each lead's Money split starts filled from the estimate.
+- **Product:** Each route and extra on a partner rate sheet has its own **Currency**, with an optional **Currency** column in CSV files, so one sheet can mix USD and CAD. A blank currency uses the sheet's currency.
+- **Product:** Quote calculators can have up to 50 questions, up from 30.
+- **Product:** Partner pricing can show customers an approximate amount in the partner's currency, such as "About CA$4,635", under the US dollar estimate. Turn on **Also show the estimate in the partner's currency** in the **Partner pricing** card. It uses the rate sheet's exchange rate. A calculator can map up to 150 partner add-ons, up from 40.
+- **Docs:** [Quote Calculators](/docs/quote-calculators#partner-pricing) has a new Partner Pricing section, the [Partner Rates](/docs/quote-calculators#use-spreadsheets) section covers the Currency column, and the [limits](/docs/quote-calculators#limits) now show 50 questions.
+- **Product:** Marketing emails have five **designs**: Classic, Banner, Letter, Bold and Editorial. Pick a store default under **Email Marketing → Email style**, and override it for any campaign in the editor's **Design** section. Your colors, font and logo still apply. In Bold, a quote block becomes a highlighted box, which suits promo codes.
+- **Product:** Five new starting points on **Add campaign**: Thank you, Holiday, Promo code, Announcement and Back in stock. Every starter now shows a real preview and opens with a suggested design. The Announcement starter has a sample photo you must replace before you can send.
+- **Product:** **Send test** opens a box. Send to yourself or up to 3 other addresses. The subject starts with [Test], and tests are limited each hour.
+- **Product:** New **Welcome email** page. Write one email that goes out once to each new subscriber after they confirm a sign-up from your site's form or sign-up page. It needs a business address, and it can't be turned on while [bracketed] text or the sample photo remains.
+- **Product:** Every store with Email Marketing on has a **sign-up page** at `/newsletter`. The Email Marketing page has a **Sign-up page** card with **Copy link** and **Open page**. Change its heading, intro and the first name box on the **Welcome email** page.
+- **Product:** Sent campaigns include a **View this email in your browser** line, and the campaign page has a **Web link** you can copy or open to share the email. The web copy hides the unsubscribe link.
+- **Product:** Subscribers get a better experience. The confirmation email uses your email style, a **Back to** your store button follows confirming, broken or old links show a friendly page with **Sign up again**, and signed-in shoppers who haven't ordered can subscribe from their account once their email is verified.
+- **Product:** The **Customers** list has a **Joined from** filter: Sign-up form, Checkout, Account, Imported or Email link.
+- **Docs:** [Email Marketing](/docs/email-marketing) has new sections on [designs](/docs/email-marketing#email-designs), [the welcome email](/docs/email-marketing#welcome-email), [the sign-up page](/docs/email-marketing#sign-up-page) and [sharing a campaign](/docs/email-marketing#sharing-a-campaign-view-in-browser). [Customers](/docs/customers), [What Your Customers See](/docs/for-your-customers#marketing-emails), the [Glossary](/docs/glossary) and [Troubleshooting](/docs/troubleshooting) were updated to match.
+
+## 2026-12-03
+
+- **Product:** Verifying an email on a different device now works smoothly. A shopper who signs up on a computer and opens the link on their phone sees an **Email verified** page on the phone. The waiting screen on the computer changes to **Email verified** on its own, with a **Sign In** button.
+- **Product:** Signing up with an email that already has a SimplePress account now sends a **You already have a SimplePress account** email, with a **Sign in** button and a **Set a new password** link, instead of nothing. The sign-up form still never reveals whether an email is registered. Setting a new password from an emailed link also verifies the email.
+- **Docs:** [What Your Customers See](/docs/for-your-customers#if-they-already-have-an-account) has a new If They Already Have an Account section. [Your Account & Security](/docs/your-account-and-security#verifying-your-email), [Troubleshooting](/docs/troubleshooting) and [Email Previews](/docs/email-preview) were updated to match.
+
+## 2026-12-02
+
+- **Product:** Quote calculators can use partner rates. Turn on **Partner rates** in a calculator's **Internal pricing (staff only)** card and enter the partner's currency, exchange rate and shipment sizes. Owners and Managers can then keep the partner's city-to-city prices and extras in **Manage partner rates**, edit them there, or import and export them as a spreadsheet. Customers never see these prices.
+- **Product:** On a quote's **Money split** card, **Price from partner rates** looks up the route from the customer's answers, lets you pick a size and extras, and fills your transport and extras lines with one click. Amounts are converted with your exchange rate and stay editable.
+- **Docs:** [Quote Calculators](/docs/quote-calculators#partner-rates-staff-only) now has a Partner Rates section covering setup, the rates page, spreadsheet import and export, and pricing a quote.
+
+## 2026-12-01
+
+- **Product:** Quote calculators: staff-only money split. Each calculator can hold internal pricing (a partner's share and a link to your pricing tool), and each quote has a **Money split** card that shows what the customer pays, what you pay the partner and what you keep. Customers never see it. See [Quote Calculators](/docs/quote-calculators#money-split-staff-only).
+
+## 2026-11-25
+
+- **Product:** Quote calculators have four new options: **Just collect the request — I'll price it myself** under **How do you price?** for jobs you quote by hand, a **Promise a response time** switch, a **Confirmation email subject and intro** for each calculator, and **Start on tab** and a **Link anchor** when you add a calculator to a page. See [Quote Calculators](/docs/quote-calculators).
+
 ## 2026-11-17
 
 - **Product:** The admin sidebar was reorganised into **Sell**, **Catalog**, **Website**, **Marketing** and **Insights**, with **Dashboard** on top. **Collections** is now a tab of **Products**. **Galleries** and **Videos** are tabs of **Media**. **Testimonials** is a tab of **Reviews**. **SEO & Meta** and **Redirects** moved to **Get Found Online**. Customer emails is now in **Settings**. Pages that need you show a number in the sidebar, and a dot on the phone menu button. The Dashboard's Needs Attention strip now also covers failed and disputed payments, overdue invoices, new quotes and form entries, low stock, past-due subscriptions and reviews to approve. You can filter Orders by date, and the export follows it.
@@ -139,7 +209,7 @@ For release-level detail on the SimplePress codebase, you can also watch [GitHub
 - **Docs:** Reorganized [Inventory Management](/docs/inventory-management) and corrected check-ins, units sold and staff access, with a short video of checking rental items out and back in.
 - **Docs:** New [Services](/docs/services) page: service pages, specific services, price options, add-ons, and booking through your own booking tool.
 - **Docs:** Updated [Collections](/docs/collections) and added real screenshots across the Catalog pages.
-- **Product:** Product CSV exports now keep sale prices (the compare-at price goes in "Regular price", the selling price in "Sale price") and convert pound weights correctly. See [Exporting products](/docs/products#exporting-products-csv).
+- **Product:** Product CSV exports now keep sale prices (the compare-at price goes in "Regular price", the selling price in "Sale price") and convert pound weights correctly. See [Import and export (CSV)](/docs/products#import-and-export-csv).
 - **Product:** Products can only draw stock from **stock** items, not rental items. A stock item that products sell from can't be turned into a rental. See [Linking a product to an item](/docs/inventory-management#linking-a-product-to-an-item).
 - **Product:** The "Products CSV import/export" switch is now called **Products CSV export**. If the SimplePress team has imported products for you, an **Import history** button on the Products list shows how each import went.
 - **Docs:** Edit Your Site pages checked against the current app, with new screenshots: [Site Editor](/docs/site-editor), [Brand & Appearance](/docs/storefront-and-branding), a new [Navigation](/docs/navigation) page, [Template Fields](/docs/template-fields) (now a field-type reference), [Pages & Policies](/docs/pages-and-policies), [Blog](/docs/blog), [Galleries](/docs/galleries), [Media Library](/docs/media-library), [Banner & Popup](/docs/banner-and-popup), and [Contact Form](/docs/contact-form).

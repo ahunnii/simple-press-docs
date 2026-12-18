@@ -88,6 +88,8 @@ To connect:
 2. Sign in to Stripe, or create an account, and authorize the connection.
 3. Stripe sends you back to SimplePress. A "Stripe connected" message appears, and the card shows **Connected** and your Stripe Account ID.
 
+Finish the connection in the same browser where you clicked **Connect with Stripe**. If you open Stripe's approval link in a different browser or device, it fails, and starting a second connect in another tab cancels the first. Click **Connect with Stripe** again from the same browser.
+
 SimplePress keeps only your Stripe Account ID. It never sees your Stripe password.
 
 If something goes wrong, a message tells you what happened:
@@ -98,6 +100,7 @@ If something goes wrong, a message tells you what happened:
 | Stripe connection cancelled | You backed out on Stripe's page. Nothing was connected. |
 | We couldn't finish connecting your Stripe account. Please try again. | Stripe approved the connection, but SimplePress couldn't finish it. Try again. |
 | Stripe didn't send back an authorization, so your account wasn't connected. Please try again. | Stripe sent you back without approving. Try again. |
+| Invalid or expired state parameter | You finished the connection in a different browser or device, or started a second connect in another tab. Click **Connect with Stripe** again from the same browser. |
 | Stripe connection failed. Please try again. | Something went wrong on Stripe's side. Stripe's own explanation shows under the message. |
 
 The badge in the corner of the Stripe card shows where things stand:
@@ -108,7 +111,7 @@ The badge in the corner of the Stripe card shows where things stand:
 
 To disconnect, click **Disconnect** and confirm. Checkout turns off right away, and you can't refund card payments from SimplePress until you reconnect. Existing orders stay as they are. Your Stripe account itself isn't closed or changed.
 
-The **Automatic Tax Collection** switch is on the same page. Set up Stripe Tax first, then see [Tax](/docs/tax).
+The **Automatic Tax Collection** switch is on the same page. Set up Stripe Tax first, then see [Tax](/docs/tax). Stripe Tax works out tax from the customer's shipping address, or from their billing address for digital items, which have no shipping address.
 
 Settings → Payments also lists each payment provider with its role. Stripe handles **Online checkout**, so its card shows that label. Stripe is the only provider for now, so there's no provider picker. If a provider can't do something an enabled feature needs, a notice appears on Settings → Payments, next to that feature's switch on the Features page, and as a banner across the admin. With Stripe, you won't see one.
 
@@ -195,6 +198,8 @@ At the bottom of **Settings → Payments** is an **Other ways to pay** list: "Ba
 - **Your donate page** shows your first Venmo and your first Cash App next to card donations. On the **Donations** settings page they appear read-only. See [Donations](/docs/donations#venmo--cash-app).
 
 Click **Add payment method**, pick a type, fill in the details, then click **Save** under the list. You can add up to 10. Use the arrows to reorder them.
+
+- **Digital products** can be sold without Stripe. A card under the list, **Offer on your store for digital products**, lets you tick which methods buyers see at checkout. The buyer orders, pays you directly, and you click **Mark as paid**. This is **Pay another way**. It works for digital items only, collects no tax, and shows your payment details to anyone who places an order, so think before you tick bank transfer. See [Digital products](/docs/digital-products#pay-another-way).
 
 ![The Other ways to pay list with Venmo, Cash App and Zelle methods, each with up and down arrows, edit and delete buttons, above the Add payment method button and the Reset and Save buttons](/images/payments-and-payouts/other-ways-to-pay.png)
 

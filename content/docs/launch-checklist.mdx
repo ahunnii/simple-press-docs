@@ -98,8 +98,10 @@ Your store starts out on a free SimplePress address (something like `yourstore.s
 
 1. Go to **Settings → Domain** (or use the domain step on the Setup Guide).
 2. Type your domain without `https://` or `www`, for example `myshop.com`, and click **Add custom domain** (on the Setup Guide, the button is called **Add domain**).
-3. Sign in to the company you bought your domain from (Namecheap, GoDaddy, Squarespace Domains, and so on) and add the **two A records** shown in your admin: one with the name `@` and one with the name `www`, both pointing to the address shown. On the Setup Guide, each value has a copy button.
-4. Come back and click **Verify DNS**.
+3. Sign in to the company you bought your domain from (Namecheap, GoDaddy, Squarespace Domains, and so on) and add the records shown in your admin: an **A record** with the name `@` pointing to the address shown, and a **CNAME record** with the name `www` pointing to your domain. Settings → Domain and the Setup Guide both have a copy button beside each value.
+4. Come back and click **Verify DNS**. When it passes, the SimplePress team switches your domain on.
+
+Step-by-step guides for each company are in [Connect your domain](/docs/domain-guides), with pictures for [Namecheap](/docs/domain-guides/namecheap).
 
 DNS changes can take up to about 48 hours to take effect. That timing is controlled by your domain company, not SimplePress. If it still won't verify after two days, double-check both records and then [contact support](mailto:help@generativejustice.org).
 
@@ -108,7 +110,7 @@ DNS changes can take up to about 48 hours to take effect. That timing is control
 *Your free subdomain is listed at the top. Type your domain and click Add Custom Domain. The DNS records to add appear next, with a Verify DNS button.*
 
 <Callout type="info" title="The step can show as done before the domain works">
-  The Setup Guide checks off the domain step as soon as you add your domain. Customers can only reach your store at that address once **Verify DNS** succeeds, so check **Settings → Domain** for an **Active** status before you share it.
+  The Setup Guide checks off the domain step as soon as you add your domain. Customers can only reach your store at that address once the SimplePress team has switched it on after **Verify DNS** passes, so check **Settings → Domain** for an **Active** status before you share it.
 </Callout>
 
 Your free SimplePress address keeps working even after your domain is live: anyone who visits your store at the old address is sent on to your own domain automatically. See [Custom Domain](/docs/domain) for the full details.

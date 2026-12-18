@@ -71,16 +71,17 @@ Below the fields, **Next invoice:** shows exactly what your next number will loo
 
 ### Reminders
 
-Customers never get automatic reminder emails. The only reminders they receive are the ones you send by hand from an invoice. These two switches are for emails to **you**, and both start on:
+Three switches control reminders. The first is for your customers and the other two are for emails to **you**. All three start on:
 
-| Setting | What you get |
+| Setting | What happens |
 | --- | --- |
+| **Email customers automatic reminders** | SimplePress emails your customer on its own as the due date nears and passes. See [Automatic reminders](#automatic-reminders). |
 | **Email me when an invoice becomes past due** | An email shortly after one of your invoices passes its due date, listing what's past due. |
-| **Weekly summary every Monday morning** | Your outstanding, overdue and collected totals for the past week, sent on Monday morning in your business's time zone. It covers SimplePress invoices only, not QuickBooks invoices. |
+| **Weekly summary every Monday morning** | Your outstanding, overdue and collected totals for the past 7 days (counting today), sent on Monday morning in your business's time zone. It covers SimplePress invoices only, not QuickBooks invoices. |
 
 ### Payment methods
 
-Payment methods are how customers pay you: the account details and instructions that appear on the invoice. You set them up once, in **Settings → Payments**, under **Other ways to pay**. The same list is used for invoices and for your [donate page](/docs/donations). The **Payment methods** card on the Invoices settings page just points you there.
+Payment methods are how customers pay you: the account details and instructions that appear on the invoice. You set them up once, in **Settings → Payments**, under **Other ways to pay**. Only the store Owner can add, change or remove these details. Managers see them read-only, but they can still pick which saved methods appear on an invoice, send invoices and record payments. The same list is used for invoices and for your [donate page](/docs/donations). The **Payment methods** card on the Invoices settings page just points you there.
 
 Add the ones you accept:
 
@@ -123,7 +124,10 @@ You can start a new invoice from any of these places:
 
 - **Invoices → Add invoice** (`/admin/invoices/new`);
 - a customer's page, with the **Add invoice** button on their **Invoices** tab (see [Customers](/docs/customers));
-- the command palette (`Cmd + K` / `Ctrl + K`), by choosing **New invoice**.
+- the command palette (`Cmd + K` / `Ctrl + K`), by choosing **New invoice**;
+- an existing invoice, with [Duplicate](#duplicate-an-invoice);
+- a quote, with [Create invoice](#create-an-invoice-from-a-quote);
+- an unpaid order, with [Bill with an invoice](#bill-an-order-with-an-invoice).
 
 The header shows the number the invoice will get, such as **INV-0007 (assigned on save)**. The number is only taken once you save.
 
@@ -177,7 +181,7 @@ Open the draft and click **Send**. The **Send INV-0001** dialog gives you two ch
 
 | Option | What happens |
 | --- | --- |
-| **Email to** your customer's email | SimplePress emails the invoice with a link to view it. Add a **Message (optional)** to show above the invoice summary. Click **Send invoice**. |
+| **Email to** your customer's email | SimplePress emails the invoice with a link to view it and a [PDF](#pdf-invoices) attached. Add a **Message (optional)** to show above the invoice summary. Click **Send invoice**. |
 | **Mark as sent without emailing** | No email goes out. Use this when you'll share the link yourself, by text for example. Click **Mark as sent**. |
 
 ![The Send INV-0001 dialog, with "Email to" selected, a Message box, and the total and due date summary](/images/invoices/send-dialog.png)
@@ -188,9 +192,15 @@ Once it's sent, the invoice can't be edited. If something's wrong, cancel it and
 
 You can't send an invoice that totals $0, or one whose custom due date has already passed.
 
+<Callout type="info" title="Sending limits">
+  A store can send about 60 invoice emails an hour and 300 a day. New invoices, reminders (including automatic ones) and payment receipts all count together. Past that, you'll see "You've sent a lot of invoice emails in a short time. Please wait a bit and try again." Marking an invoice as sent without emailing still works, and so does recording a payment. Only the receipt email is skipped.
+</Callout>
+
 ### Sharing the link yourself
 
 On a sent invoice, click **Copy link** to copy the link to the customer's secure invoice page. Each copied link works for 365 days from when you copied it. If a customer opens an older, expired link, they see "This invoice link has expired" and are asked to contact you for a new one. Copy a fresh link and send it to them.
+
+If a link went to the wrong person, for example when you typed the wrong email address, use [Reset link](#reset-a-link) instead.
 
 ---
 
@@ -206,7 +216,9 @@ The link opens a page showing your logo and business details, who the invoice is
 - **How to pay** lists the payment methods on the invoice, with copy buttons. Each one shows the invoice number as the **Reference**, so you can match payments up.
 - **Payments received** lists the payments you've recorded.
 - Once the invoice is paid, the payment instructions are replaced by "Paid in full — thank you." If you cancel it, the page says "This invoice was cancelled." If you sent it with no payment methods ticked, the page says "To pay this invoice, contact" your store name, followed by your store email and phone.
-- **Print / Save as PDF** at the top lets your customer print it or save a copy.
+- **Download PDF** and **Print** at the top let your customer save or print a copy.
+
+When a customer opens the page, the invoice is marked **Viewed**. Link-preview bots (Slack, iMessage and email scanners) no longer count as a view. This is best effort, so a few scanners may still slip through.
 
 Customers don't need an account to open the link. They can't pay by card on this page; they pay you with one of the methods you listed, and you record the payment.
 
@@ -216,7 +228,7 @@ Customers don't need an account to open the link. They can't pay by card on this
 
 ### In their account
 
-If a customer is signed in to your store, they can also find their invoices under **Account → Invoices** (`/account/invoices`). Each invoice shows its number and status, "Issued … · Due …", the total, how much is due (or "Paid in full"), and a **View invoice →** link to the secure page. Drafts never appear here. QuickBooks invoices don't appear here either; QuickBooks emails those to your customer.
+If a customer is signed in to your store, they can also find their invoices under **Account → Invoices** (`/account/invoices`). Invoices only appear there after the customer has verified their email. Most templates have an **Invoices** link in the account menu too. Each invoice shows its number and status, "Issued … · Due …", the total, how much is due (or "Paid in full"), and a **View invoice →** link to the secure page. Drafts never appear here. QuickBooks invoices don't appear here either; QuickBooks emails those to your customer.
 
 ![The Invoices tab of a customer's account, listing two invoices with their status, dates, totals and a View invoice link](/images/invoices/account-invoices.png)
 
@@ -239,7 +251,7 @@ When a customer pays you, open the invoice and click **Record payment**.
 | Field | Notes |
 | --- | --- |
 | **Amount** | Starts at the balance due. It can be less (a partial payment) but not more. |
-| **Date** | The day you received the money. |
+| **Date** | The day you received the money. It can't be in the future. |
 | **Method** | Bank transfer, PayPal, Venmo, Cash App, Zelle, Cash or check, Other, or Card. |
 | **Reference (optional)** | A check number or transaction ID. |
 | **Note (optional)** | Anything you want to remember about this payment. |
@@ -263,8 +275,11 @@ Click any invoice to open it. The bar at the top shows only the actions that fit
 | **Record payment** | Sent and partially paid invoices with a balance left |
 | **Send reminder** | Sent and partially paid invoices |
 | **Cancel invoice** | Sent and partially paid invoices |
+| **Duplicate** | Any invoice |
+| **Download PDF** | Any invoice that has been sent (not drafts) |
 | **Print** | Any invoice except a draft |
 | **Copy link** | Any invoice except a draft |
+| **Reset link** | Sent, paid and cancelled invoices |
 
 ![An invoice's page, with the action bar, the invoice itself, and Payments, Details and Activity cards on the right; the Activity card has a View all activity link](/images/invoices/invoice-detail.png)
 
@@ -273,27 +288,86 @@ Click any invoice to open it. The bar at the top shows only the actions that fit
 On the right:
 
 - **Payments** lists each payment's date, method, amount, reference, note and whether a receipt went out, with a delete icon.
+- **Source** (near the top of the page) shows where the invoice came from, as **From quote: (name)** or **For order #(number)**. Click it to open the quote or order.
 - **Details** shows how the invoice was sent (**Sent via**), when the customer **First viewed** and **Last viewed** it, and how many **Reminders sent**.
-- **Activity** is the invoice's history: Created, Edited, Emailed to customer, Marked as sent, Email failed to send, Viewed by customer, Reminder sent, Payment recorded, Payment deleted, Receipt sent, Cancelled, and Overdue alert sent to you. **View all activity →** opens the [Activity](#invoice-activity) log searched to this invoice, where you can also see who did each thing.
+- **Activity** is the invoice's history: Created, Edited, Emailed to customer, Marked as sent, Email failed to send, Viewed by customer, Reminder sent, Automatic reminder sent, Payment recorded, Payment deleted, Receipt sent, Link reset, Cancelled, and Overdue alert sent to you. **View all activity →** opens the [Activity](#invoice-activity) log searched to this invoice, where you can also see who did each thing.
+
+### Automatic reminders
+
+With **Email customers automatic reminders** on (**Settings → Invoices → Reminders**), SimplePress emails your customer for you:
+
+- **3 days before** the due date (subject starts "Reminder:");
+- **on the due date** ("Due today:");
+- then **once a week** while it's unpaid and overdue, up to **3 times** ("Past due:").
+
+A few rules keep it from being annoying:
+
+- Only invoices you **emailed** get automatic reminders. An invoice you marked as sent without emailing never does.
+- A customer gets at most **one reminder email in any 24 hours**. The original invoice email and any reminder you send yourself count, so an invoice you emailed this morning won't get a reminder this afternoon.
+- If a reminder is late (for example, the check ran late), SimplePress sends only the current one, never a backlog of missed ones.
+- They stop once the invoice is paid or cancelled.
+- Automatic reminders count toward your [invoice email limits](#send-it), about 60 an hour and 300 a day.
+
+To stop reminders for one invoice, open it. A line reads **Next automatic reminder: (date) · Pause**. Click **Pause** to stop them, and **Resume** to start them again. The invoice's [activity](#invoice-activity) shows **Automatic reminder sent** each time one goes out. The reminder emails also attach a [PDF](#pdf-invoices).
 
 ### Send a reminder
 
 Click **Send reminder**, add a **Message (optional)**, and send. Your customer gets a reminder email with a link back to the invoice.
 
-You can send one reminder every 24 hours per invoice. Until then the button is greyed out, and hovering over it shows "You can send another reminder after …".
+You can send one reminder every 24 hours per invoice. Until then the button is greyed out, and hovering over it shows "You can send another reminder after …". The original invoice email and automatic reminders count toward the 24 hours too. The reminder email attaches a [PDF](#pdf-invoices) of the invoice.
+
+### Reset a link
+
+Click **Reset link** when an invoice went to the wrong email address, or a link ended up somewhere it shouldn't. The customer's current link stops working right away, including the links in emails you already sent. To share the new link, click **Copy link**, or send a reminder if the invoice is unpaid. **Link reset** shows up in the invoice's activity.
 
 ### Cancel an invoice
 
 Click **Cancel invoice**. In the **Cancel this invoice?** dialog:
 
-- add a **Reason (shown to the customer)** if you like;
+- add a **Reason** if you like. It's only included in the optional cancellation email, and the field says so;
 - leave **Email the customer that this invoice was cancelled** ticked to let them know, or untick it.
 
-Click **Cancel invoice** to confirm, or **Keep invoice** to back out. Any payments you'd already recorded stay on the invoice. A cancelled invoice can't be reopened.
+Click **Cancel invoice** to confirm, or **Keep invoice** to back out. Any payments you'd already recorded stay on the invoice. A cancelled invoice can't be reopened, and it no longer shows a **Balance due** line.
+
+### PDF invoices
+
+SimplePress makes a PDF of every invoice:
+
+- The **Invoice** email and the reminder emails (yours and automatic) attach it. If the PDF can't be made, the email still goes out without it.
+- Click **Download PDF** on an invoice to save it yourself. It appears once the invoice is sent, because a draft has no issue or due date yet. Use **Preview** while editing a draft.
+- Your customer sees a **Download PDF** button on their invoice page, next to **Print**.
+
+Your logo shows in the PDF when it's a PNG or JPEG file. Names and addresses in non-Latin scripts (for example Arabic or Chinese) may not display correctly in the PDF yet. The on-screen invoice and **Print** are fine.
 
 ### Print
 
-Click **Print** to open a printer-friendly version, then use its **Print** button (or **Back to invoice** to return). To get a PDF, choose "Save as PDF" in your browser's print window. SimplePress doesn't create a PDF file itself.
+Click **Print** to open a printer-friendly version, then use its **Print** button (or **Back to invoice** to return). For a file, use [Download PDF](#pdf-invoices).
+
+### Duplicate an invoice
+
+Click **Duplicate** on an invoice's page, or in the **⋮** menu on its row in the list. A new **draft** opens with the same customer, items, discount, tax, notes and terms. Check it, then send it.
+
+- If the original used a custom due date, the copy gets a new due date from your default terms.
+- Payment methods you've removed since are dropped from the copy.
+
+### Create an invoice from a quote
+
+On a quote (see [Quote Calculators](/docs/quote-calculators#a-quotes-page)), the **Invoices** card lists invoices made from that quote and has a **Create invoice** button. The new draft starts with the customer filled in and one line for the quote amount: your **final quote** if you've set one, otherwise the calculator's estimate. Change anything you like before sending.
+
+When a final quote amount is set, all the invoices for that quote together can't add up to more than it. That includes [QuickBooks invoices](#deposit-and-final-invoices-from-a-quote). The invoice shows **From quote: (name)** at the top.
+
+### Bill an order with an invoice
+
+Use this when a customer's order is waiting on payment and you'd rather send a proper bill. On an unpaid order, click **Bill with an invoice**. SimplePress creates a **draft** invoice with the order's items, shipping, discount and tax, so the totals match the order. Review it and send it as usual.
+
+- An order can have **one invoice at a time**. To make another, cancel the first.
+- For an order the customer is paying another way, creating the invoice stops the order's own expiry and payment reminders, because the invoice takes over.
+- When you record payments that cover the invoice in full, the **order is marked paid automatically**. Stock, rewards points and the customer's totals update just as if you'd marked it paid yourself, and digital items are delivered.
+- A partly paid invoice doesn't change the order.
+- Deleting a payment afterwards does **not** un-pay the order.
+- Refunded, cancelled and already-paid orders are skipped, and so are in-person Square orders. Mark those paid on the order yourself if needed.
+
+The order page shows **Billed on INV-(number)**, and the invoice shows **For order #(number)**.
 
 ---
 
@@ -309,13 +383,13 @@ At the top, three summary cards:
 
 - **Outstanding**: what you're still owed, and how many invoices that is. Click it to see them.
 - **Overdue**: what's past due. Click it to see those invoices.
-- **Paid, last 30 days**: payments received in the last 30 days.
+- **Paid, last 30 days**: payments received in the last 30 days, counting today.
 
 The tabs filter by status: **All**, **Draft**, **Outstanding**, **Overdue**, **Paid** and **Cancelled**. Outstanding covers sent and partially paid invoices; a sent invoice shows as **Outstanding** in the list.
 
 Use the search box to find an invoice by number, customer name or email. **Filters** lets you change the **Sort** (Newest first, Oldest first, Due soonest, Highest amount, Lowest amount), and, once you have QuickBooks invoices, the **Source** (All sources, SimplePress or QuickBooks).
 
-The columns are **Invoice**, **Customer**, **Status**, **Due**, **Total** and **Balance**. The **⋮** menu on a row has **View**, plus **Edit** and **Delete draft** on drafts. To record a payment, send a reminder or cancel, open the invoice.
+The columns are **Invoice**, **Customer**, **Status**, **Due**, **Total** and **Balance**. The **⋮** menu on a row has **View** and **Duplicate**, plus **Edit** and **Delete draft** on drafts. To record a payment, send a reminder or cancel, open the invoice.
 
 ### Invoice statuses
 
@@ -344,7 +418,7 @@ The columns are **Invoice**, **Customer**, **Status**, **Due**, **Total** and **
 
 | Group | Events |
 | --- | --- |
-| **Sending** | Created, Edited, Marked as sent, Emailed to customer, Viewed by customer, Reminder sent |
+| **Sending** | Created, Edited, Marked as sent, Emailed to customer, Viewed by customer, Reminder sent, Automatic reminder sent |
 | **Payments** | Payment recorded, Payment deleted, Receipt sent |
 | **Problems** | Email failed to send, Cancelled, Overdue alert sent to you |
 
@@ -364,8 +438,8 @@ QuickBooks invoices aren't in the log; their history lives in QuickBooks. Delete
 
 | Email | When it's sent |
 | --- | --- |
-| **Invoice Sent** | When you send an invoice by email. The subject starts as "Invoice INV-0001 from (your business)". |
-| **Invoice Reminder** | When you click **Send reminder**. |
+| **Invoice Sent** | When you send an invoice by email, with a PDF attached. The subject starts as "Invoice INV-0001 from (your business)". |
+| **Invoice Reminder** | When you click **Send reminder**, and automatically on the [schedule above](#automatic-reminders) (subjects start "Reminder:", "Due today:" or "Past due:"). |
 | Payment receipt ("Payment received for invoice INV-0001") | When you record a payment with **Email receipt to customer** ticked. |
 | Cancellation ("Invoice INV-0001 has been cancelled") | When you cancel with the email option ticked. |
 
@@ -375,7 +449,7 @@ You can change the subject lines of **Invoice Sent** and **Invoice Reminder** un
 
 | Email | When it's sent |
 | --- | --- |
-| Past-due alert ("1 invoice past due", "3 invoices past due") | Shortly after an invoice passes its due date. Each invoice triggers it once. |
+| Past-due alert ("1 invoice past due", "3 invoices past due") | Shortly after an invoice passes its due date. Each invoice triggers it once. An email lists up to 50 invoices. If more than 50 are past due, the rest arrive in a follow-up email. |
 | **Your weekly invoice summary** | Monday from 8am in your business's time zone, with your **Outstanding**, **Overdue** and **Collected (7 days)** totals. If there's nothing to report that week, no email is sent. |
 
 ---
@@ -388,9 +462,9 @@ If you run a quote-based business, QuickBooks invoicing lets you collect a depos
 
 1. Turn on **QuickBooks Invoicing** in **Settings → Features**.
 2. Go to **Settings → Integrations** and find the **QuickBooks Online** card. It only appears once the feature is on.
-3. Click **Connect QuickBooks**, sign in with your Intuit account, and choose your company. You come back to SimplePress when it's done.
+3. Click **Connect QuickBooks**, sign in with your Intuit account, and choose your company. You come back to SimplePress when it's done. Finish this in the same browser where you clicked **Connect QuickBooks**. If you open the approval link in another browser or device, it won't work.
 
-Only Owners and Managers can connect QuickBooks.
+Only the store Owner can connect or disconnect QuickBooks. Managers see the card read-only, with the note "Only an owner can connect or disconnect QuickBooks."
 
 ![The QuickBooks Online card in Settings → Integrations, showing Connected, the company name and ID, Open QuickBooks and Disconnect buttons, and Deposit defaults](/images/invoices/qbo-integrations-card.png)
 
@@ -405,7 +479,7 @@ The card shows one of these states:
 | **Needs reconnect** | QuickBooks no longer accepts the saved connection. Intuit connections expire after about 100 days, or when access is revoked in QuickBooks. Click **Reconnect**. You can't send invoices until you do. |
 | **Connected** | Shows your **Company**, **Company ID**, and "Connected since … · Last synced …", with **Open QuickBooks** and **Disconnect** buttons. |
 
-**Disconnecting** asks you to confirm. Your existing invoices stay in QuickBooks and in SimplePress; you just can't send new ones until you reconnect. Your deposit settings are kept. If you reconnect to a **different** QuickBooks company, invoices from the old company are marked "Belongs to a previous QuickBooks company" and stop syncing.
+**Disconnecting** asks you to confirm. Your existing invoices stay in QuickBooks and in SimplePress; you just can't send new ones until you reconnect. Your deposit settings are kept. If you reconnect to a **different** QuickBooks company, invoices from the old company are marked "Belongs to a previous QuickBooks company" and stop syncing. You can't send, refresh or retry them, and **Open in QuickBooks** is hidden for them.
 
 ### Deposit defaults
 
@@ -447,7 +521,7 @@ The **New invoice** dialog opens with the deposit ready to go. Pick **25%**, **5
 | **Memo to customer (optional)** | A message shown on the QuickBooks invoice. |
 | **Email the invoice from QuickBooks now** | Ticked by default, and the button reads **Send invoice**. Untick it to create the invoice in QuickBooks without emailing it yet; the button then reads **Create invoice**, and you can send it later. |
 
-Need another deposit? The button becomes **Send another deposit**. Deposits can't add up to more than the final quote.
+Need another deposit? The button becomes **Send another deposit**. Deposits can't add up to more than the final quote, and neither can all the invoices tied to a quote together, SimplePress invoices included. If you set the amount from an estimate and go over it, you'll see a note, but it's allowed.
 
 After the job, click **Send final invoice**. The dialog shows a breakdown: your **Final quote**, minus **Deposits invoiced**, equals **Remaining**, and the amount starts at what's remaining.
 
@@ -518,9 +592,9 @@ The weekly summary email covers SimplePress invoices only, not QuickBooks invoic
 
 ### What happens in QuickBooks
 
-- **Customers:** SimplePress looks for a QuickBooks customer with the same email and uses them, or creates a new customer.
+- **Customers:** SimplePress looks for a QuickBooks customer with the same email and uses them, or creates a new customer. Two customers with the same name but different emails are not merged. The second one shows up in QuickBooks as "Name (email)".
 - **Products and services:** deposits are billed to a "Deposit" product/service; final and custom invoices use "Services". SimplePress creates these in QuickBooks the first time it needs them.
-- **Card and bank payments:** if your QuickBooks plan includes QuickBooks Payments, your customers can pay the invoice by card or bank transfer (ACH) from QuickBooks' email.
+- **Card and bank payments:** if your QuickBooks plan includes QuickBooks Payments, your customers can pay the invoice by card or bank transfer (ACH) from QuickBooks' email. If QuickBooks Payments isn't on, the invoice is still created, and you see "Card and bank payment aren't available on this invoice. Turn on QuickBooks Payments to let customers pay online."
 
 ### Troubleshooting
 
@@ -533,6 +607,8 @@ The weekly summary email covers SimplePress invoices only, not QuickBooks invoic
 | "Only open invoices (created, sent, or overdue) can be re-sent" | The invoice is already paid or voided, so there's nothing to email. |
 | A red error on an invoice's row | QuickBooks turned the invoice down and says why (for example, a missing or invalid detail). Fix the problem, then choose **Retry** from the row's **⋮** menu. |
 | "Not found in QuickBooks" | The invoice was deleted in QuickBooks. |
+| "Created in QuickBooks, but the email didn't send. Use Send from the invoice list." | The invoice exists in QuickBooks, but the email failed. Don't create it again. Choose **Send** from the invoice's **⋮** menu in the list. |
+| "Invalid or expired state parameter" | You opened QuickBooks' approval link in a different browser or device, or started a second connect in another tab. Click **Connect QuickBooks** again and finish in the same browser. |
 
 ---
 
@@ -551,13 +627,22 @@ Open the invoice and delete the payment from the **Payments** card. There's noth
 No. Only drafts can be deleted. Cancel a sent invoice instead; it stays in your list for your records.
 
 **Do customers get automatic reminders?**
-No. Customers only get the reminders you send with **Send reminder**. You can get automatic past-due alerts and a weekly summary for yourself in **Settings → Invoices**.
+Yes, for invoices you emailed, unless you turn them off in **Settings → Invoices** or pause one invoice. See [Automatic reminders](#automatic-reminders). You can also get past-due alerts and a weekly summary for yourself in the same place.
+
+**My customer didn't get an automatic reminder.**
+See [Troubleshooting](/docs/troubleshooting#orders-and-payments). The usual reasons are that the invoice was marked as sent without emailing, reminders are paused or off, or another email went out in the last 24 hours.
+
+**Can I copy an invoice?**
+Yes. Click **Duplicate** to get a new draft. See [Duplicate an invoice](#duplicate-an-invoice).
 
 **How do I see every payment I recorded last month?**
 Open **Invoices > Activity**, choose **Payment recorded** under **Event**, set **From** and **To** to the month, and click **Export CSV** if you want a spreadsheet. Check for **Payment deleted** rows in the same range too.
 
 **My customer says their link doesn't work.**
-Links last 365 days from when they were made. Open the invoice, click **Copy link** to make a fresh one, and send it to them.
+Links last 365 days from when they were made. Open the invoice, click **Copy link** to make a fresh one, and send it to them. If you reset the link, old links stop working on purpose.
+
+**I sent an invoice to the wrong email address. What now?**
+Open the invoice and click **Reset link**. The old link stops working right away, even in emails already sent. Then use **Copy link** to share the new one with the right person.
 
 ---
 

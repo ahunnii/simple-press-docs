@@ -1,0 +1,104 @@
+---
+title: Connect a Namecheap domain
+description: Point a domain bought at Namecheap to your SimplePress store in about 10 minutes.
+---
+
+## Overview
+
+You add two records in Namecheap, then verify them in SimplePress.
+
+## Before you start
+
+- You've added your domain in **Settings → Domain** and it shows **Pending DNS**.
+- Keep that page open. It shows your server address with copy buttons. In the admin, pick **Namecheap** under "Where did you buy your domain?" to get these same steps with your own values filled in.
+- Plan for about 10 minutes of work, then up to 30 minutes of waiting.
+
+## Steps
+
+### 1. Open your domain
+
+Sign in at namecheap.com. In the left menu, click **Domain List**, then click **Manage** next to your domain.
+
+![Namecheap Domain List with the Manage button next to myshop.com](/images/domain-guides/namecheap/domain-list-manage.png)
+
+*Shown with the example domain myshop.com.*
+
+### 2. Check your nameservers
+
+On the **Domain** tab, find **Nameservers**. It should say **Namecheap BasicDNS**.
+
+![Namecheap Domain tab with Nameservers set to Namecheap BasicDNS and the Advanced DNS tab marked, shown with myshop.com](/images/domain-guides/namecheap/nameservers-basicdns.png)
+
+*Shown with the example domain myshop.com.*
+
+<Callout type="warn" title="It says Custom DNS?">
+  Your records live somewhere else. Email help@generativejustice.org and we'll help.
+</Callout>
+
+### 3. Delete Namecheap's parking records
+
+Open the **Advanced DNS** tab. Under **Host Records**, delete Namecheap's parking records with the trash icon: the **CNAME Record** for `www` and the **URL Redirect Record** for `@`. Also delete any other A, AAAA or CNAME record whose Host is `@` or `www`.
+
+![Advanced DNS Host Records with trash icons on the www CNAME record and the @ URL Redirect record, shown with myshop.com](/images/domain-guides/namecheap/delete-parking-records.png)
+
+*Shown with the example domain myshop.com.*
+
+Records in the **Mail Settings** section and TXT records are for email. Don't delete them.
+
+### 4. Add the A record
+
+Click **Add New Record** and choose **A Record**. Host: `@`. Value: your server address from **Settings → Domain**. TTL: Automatic. Click the green check to save.
+
+![The new A Record row with Host @, the server address as Value, and the green check, shown with myshop.com](/images/domain-guides/namecheap/add-a-record.png)
+
+*Shown with the example domain myshop.com.*
+
+The Value box says "IP Address" until you type in it.
+
+### 5. Add the CNAME record
+
+Click **Add New Record** and choose **CNAME Record**. Host: `www`. Value: your domain, for example `myshop.com`. TTL: Automatic. Click the green check to save.
+
+![The new CNAME Record row with Host www, Value myshop.com and the green check](/images/domain-guides/namecheap/add-cname-record.png)
+
+*Shown with the example domain myshop.com.*
+
+The Value box says "Target" until you type in it. Namecheap shows it with a dot at the end (`myshop.com.`). That's normal.
+
+### 6. Check your records
+
+You should see two records and nothing else on `@` or `www`.
+
+![Host Records showing one A record for @ and one CNAME record for www, shown with myshop.com](/images/domain-guides/namecheap/finished-records.png)
+
+*Shown with the example domain myshop.com.*
+
+Text records (TXT) for email can stay.
+
+### 7. Verify in SimplePress
+
+Come back to SimplePress and click **Verify DNS**. Namecheap changes usually show up within 30 minutes.
+
+Then:
+
+1. The badge changes to **Switching on soon**.
+2. The SimplePress team switches your domain on.
+3. The badge changes to **Active**.
+
+Open both `myshop.com` and `www.myshop.com` in a private window. The `www` address sends you to the main address.
+
+## If something's wrong
+
+| Problem | Fix |
+| ------- | --- |
+| Verify DNS says "Domain points to [other address] but should point to [our address]" | An old A record or the URL Redirect Record for `@` is still there. Delete it, wait 30 minutes, then verify again. |
+| "DNS records not found" | The A record isn't saved (did you click the green check?) or hasn't spread yet. Wait 30 minutes. |
+| `www.myshop.com` shows a Namecheap parking page | The parking CNAME for `www` is still there, or your new CNAME wasn't saved. |
+| There's no **Host Records** section on Advanced DNS | Your Nameservers aren't Namecheap BasicDNS. See step 2. |
+| Namecheap won't save the CNAME ("conflicting record" or similar) | Another record still uses Host `www`. Delete it first. |
+| Email stopped working | A Mail Settings, MX or TXT record was deleted. Put it back or contact your email provider. |
+
+<Cards>
+  <Card title="Custom Domain" href="/docs/domain" description="Add, verify and remove your domain." />
+  <Card title="Launch Checklist" href="/docs/launch-checklist" description="Everything to check before you go live." />
+</Cards>

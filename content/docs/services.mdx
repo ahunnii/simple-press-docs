@@ -233,6 +233,16 @@ Click the widget field to open its editor:
 
 On the Default template, every item card shows a **Book** button, and it stays greyed out until the item has a booking embed. If you only use the page-level booking button, add a booking embed to each item too so the buttons work.
 
+### Recognized booking sites
+
+When you paste a booking address, a small note under the box tells you what SimplePress found. It reads **Recognized: Vagaro** (or Calendly, Acuity Scheduling, or Square Appointments), or **Unrecognized site** if it's any other site.
+
+- **Recognized sites** get a booking window that allows payment and sign-in pop-ups. Deposits and wallet pay (like Apple Pay) can work inside your page.
+- **Other sites** keep a stricter window. Some widgets may not work inside it, so visitors may need the link instead. The **Book** button still links out.
+- **Clicks count in analytics.** A click on a link to a recognized booking site counts as a booking start in your [Analytics](/docs/analytics).
+
+**Photo:** The Booking embed box with a Vagaro link pasted and "Recognized: Vagaro" showing underneath.
+
 ### Tips for booking pages
 
 - **Paste the booking page's web address**, not a script. SimplePress can use a plain `https://` address or an `<iframe>` snippet. Embed codes that rely on a `<script>` (some providers' default code) don't work. If your provider only gives you script code, look for their direct booking page link instead.
@@ -293,8 +303,8 @@ The `/services` page isn't featured on the homepage automatically. Add a link or
 On the **SEO** tab:
 
 - **URL slug** _(required)_: the end of the service's address. The slug `facial-treatments` gives you `/services/facial-treatments`. Use letters, numbers, dots, dashes, tildes, and underscores. Each slug must be unique, otherwise you'll see "A service with this slug already exists."
-- **Meta title**: the title in search results. The counter includes your business name; aim for 50–60 characters (the field allows up to 70). Leave blank to use the service name.
-- **Meta description**: the description in search results. Aim for 150–160 characters (up to 200). Leave blank to use the service description.
+- **Meta title**: the title in search results. The counter includes your business name; aim for 50–60 characters (the field allows up to 70). It fills in automatically from the service name. Select **Customize** to write your own, or **Use automatic** to go back.
+- **Meta description**: the description in search results. Aim for 150–160 characters (up to 200). It fills in automatically from the service description, with any formatting removed and cut to about 160 characters. Select **Customize** to write your own, or **Use automatic** to go back.
 - **Open Graph image**: the picture used when the page is shared. By default the service's cover image is used; upload a 1200×630 image here only if you want a separate share card.
 - **Search result preview** and **Social media preview** show roughly how the page will look.
 

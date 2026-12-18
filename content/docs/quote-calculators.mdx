@@ -219,6 +219,60 @@ Once your calculator has two **ZIP code** or **Address** questions (such as "Mov
 
 For example, if two ZIP codes are 80 miles apart in a straight line, a road factor of 1.25 gives 100 miles. With the formula `250 + distance * 3`, the price is 250 + 300 = **$550**. Visitors never see the mileage. US ZIP codes only. A calculator can have up to 5 distance variables.
 
+### Partner Pricing
+
+Use partner pricing when a partner sets the price for part of the job, such as a carrier that charges for the route and for extras. The calculator reads the partner's prices from a **rate sheet**: the routes and extras kept under [Partner Rates](#partner-rates-staff-only). The rate sheet can belong to this calculator or to another calculator in your store. Your formula turns the partner's prices into your price. Visitors see only that price, never the partner's prices.
+
+#### Setting It Up
+
+Open the **Partner pricing** card in the builder and click **Set up partner pricing**. The card has these parts:
+
+- **Rate sheet**: the calculator whose routes and extras set the partner's prices. A calculator with partner rates on appears as **This calculator** when it's the one you're editing. If no calculator has partner rates yet, the card says so. Turn on **Partner rates** under **Internal pricing (staff only)** in the calculator that holds the route list, then come back.
+- **Move size**: a required **Choice cards** or **Dropdown** question that decides which price column to read. Match each answer to one of the partner's sizes, or to **No partner price** when that answer has no price on the sheet.
+- **From** and **To**: the two ends of the route. Each is a list of **Dropdown** questions whose answers read "City, ST", such as "Vancouver, BC". The first question in the list that the visitor answered is used. If none of them applies, the optional **Fixed place** is used, such as your warehouse, with its city and state or province. Capital letters don't matter, and if the answer includes a state or province, it must match the sheet. The card shows a count such as "3 of 4 answers match a city on the rate sheet", and **Show answers with no match** lists the ones that don't. A route is used only when exactly one route on the sheet matches both ends.
+- **Add-ons**: partner extras to charge for, each tied to an answer. A **Choice cards**, **Multi-select** or **Dropdown** answer adds its extra once. A **Number** answer adds it once for each unit, so 3 boxes adds the extra three times (a fraction rounds down). An extra priced by size uses the move size. An extra limited to certain tabs only counts on those tabs. You can set up to 150 add-ons.
+- **Formula variables**: the names you type in your pricing formula.
+  - **Transport price**: the route's price for the chosen size, in US dollars.
+  - **Add-ons total**: the priced add-ons added together, in US dollars.
+  - **Move size as a number**: the size as a number, such as 4 for "4 pallets". It's 0 when there's no size.
+  - **If there's no partner price, use**: the transport price to use when the route or size has no price on the sheet. Usually leave it at 0. See the formula tip below.
+- **Also show the estimate in the partner's currency**: customers see the price in US dollars, with an approximate amount in the rate sheet's currency underneath, such as "About CA$4,635". It uses the rate sheet's exchange rate, so there's no second rate to keep up. A range shows as "About CA$4,170 to CA$5,100". The line appears on the running estimate, the thank-you screen and the confirmation email. The switch only shows when the rate sheet isn't in US dollars.
+
+Variable names follow the same rules as your other variable names: lowercase letters, numbers, and underscores, such as `partner_transport`.
+
+#### Writing the Formula
+
+Partner prices are already in US dollars, so you can use the variable names straight away. For a 30% markup on the partner's cost:
+
+`(partner_transport + partner_addons) * 1.3`
+
+This works while the route has a price. When it doesn't, the transport price falls back to **If there's no partner price, use** (0), and the formula would show only the markup on the add-ons, which is misleading. To blank the estimate instead, divide by `min(1, partner_transport)`:
+
+`(partner_transport + partner_addons) * 1.3 / min(1, partner_transport)`
+
+The trick assumes the partner's transport price is at least $1, which holds for any real route. Then `min(1, partner_transport)` is 1 and the division changes nothing. When there's no partner price, the transport price is 0, the division by zero leaves no estimate, and the request reaches you with no price. Price that job by hand from the quote's page. Keep **If there's no partner price, use** at 0 for this to work.
+
+Each tab can have its own formula, so you can mix your own labor with the partner's price. For example, on a Commercial tab that has an hours question named `hours`:
+
+`hours * 85 + (partner_transport + partner_addons) * 1.2 / min(1, partner_transport)`
+
+A divide by zero blanks the whole estimate for that answer set, including the labor part, so the team quotes that job by hand.
+
+#### Test It with Sample Prices
+
+Once you name the **Transport price** variable, **Test it** shows a **Sample transport price ($)** box. Once you name the **Add-ons total** variable, it shows a **Sample add-ons total ($)** box. Type a dollar amount to stand in for the rate sheet, then check the estimate your formula gives. Real requests read the prices from the rate sheet on the server, so the samples are only for testing.
+
+#### What Happens on a Lead
+
+When a request has a route price, the **Money split** card on that quote starts filled from the estimate:
+
+- **Pay partner** is the transport price plus the priced add-ons.
+- **You keep** is the estimate minus what you pay the partner, never below zero. If you've set a business name, the line reads "[Business name] keeps" instead.
+
+The card then says **Filled from the estimate. Check the numbers, then save.** Check the numbers and click **Save split**. If the request has no estimate or no route price, the split starts empty.
+
+The **Partner price breakdown** lists the transport and each add-on. Each line shows the partner's amount in the sheet's currency, then the amount in US dollars. See [Money Split (Staff Only)](#money-split-staff-only).
+
 ### Test It
 
 The **Test it** card lets you try your calculator before anyone else does. Each question that affects the price gets a sample box. Pick or type answers and watch. Choice options show their value in brackets, such as "Deluxe (120)", so you can check your numbers:
@@ -234,6 +288,14 @@ If your calculator has tabs, pick a **Tab** first. Distance variables get a **Sa
 
 This card controls what visitors are told and what you ask them for.
 
+#### Pricing by Hand
+
+On the **Pricing** tab, under **How do you price?**, choose **Just collect the request — I'll price it myself** if you price jobs by hand, such as long-distance moves. The other choice, **Calculate a price from their answers**, is the default. The calculator still asks every question and collects the visitor's name, email, and phone. It never shows or works out a price. The pricing formula and the estimate settings below are hidden, so you don't need to set them.
+
+Visitors see only your thank-you message. In the owner notification email and on the quote's page in admin, the price reads **Quote personally**. When you're ready, enter your price in **Final quote**.
+
+**When to use it:** jobs you quote by hand every time, like a long-distance move, or any job where a number from a formula would be misleading.
+
 | Setting | Starts as | What it does |
 | ------- | --------- | ------------ |
 | **Review step** | On | Before sending, visitors see a summary of their answers with **Edit** links. |
@@ -245,8 +307,15 @@ This card controls what visitors are told and what you ask them for.
 | **Running-estimate disclaimer** | "This running estimate is for guidance only — we'll confirm your final quote after reviewing your details." | Shown under the running price (up to 300 characters). |
 | **Require a phone number** | Off | Name and email are always required. Phone is always offered. |
 | **Email the visitor a confirmation** | On | Sends a receipt of their answers, and the estimate if you share it. |
-| **Response time (business days)** | 1 | Shown as "We'll get back to you within N business days", from 1 to 14. |
+| **Promise a response time** | On | Adds "We'll get back to you within N business days" to the thank-you screen and the confirmation email. Turn it off to leave that sentence out. |
+| **Response time (business days)** | 1 | How many days N is, from 1 to 14. Shown only while **Promise a response time** is on. |
+| **Confirmation email subject (optional)** | Blank | The subject line of the confirmation email, for this calculator only. Shown only while **Email the visitor a confirmation** is on. Leave it blank to use the subject under **Emails** (see [Email Preview](/docs/email-preview)). Type `{businessName}` to insert your business name. Up to 150 characters. |
+| **Confirmation email intro (optional)** | Blank | A paragraph at the top of this calculator's confirmation email, for this calculator only. Shown only while **Email the visitor a confirmation** is on. Leave it blank to use the intro under **Emails**. Up to 1,000 characters. |
 | **Thank-you message** | "Thanks! We received your request." | Shown after they send the calculator (up to 500 characters). |
+
+**When to use the response time:** when you can keep a promise, such as a reply within two business days. Turn it off if your replies vary too much to promise a number.
+
+**When to use the confirmation email subject and intro:** when one calculator needs its own wording, such as a moving quote that should sound different from your cleaning quote. Otherwise leave both blank and the store-wide wording is used.
 
 A running estimate lets visitors change answers and see how each one moves the price. That's fine for menu-style pricing, but leave it off if you'd rather keep your price list private.
 
@@ -296,6 +365,16 @@ Under the card in the editor are four settings. Changes show in the editor right
 
 ![A calculator card in the page editor with the Width, Height, Density and Layout settings](/images/quote-calculators/calculator-display-options.png)
 
+### Start on a Tab and Jump Links
+
+If your calculator has tabs, the calculator card also has **Start on tab**. It starts as **Let visitor choose (default)**, which keeps the "What are you looking for?" question. Pick a tab instead, and visitors on this page skip that question and go straight to that tab's questions. Other pages that show the calculator are not affected.
+
+**When to use it:** when you have one page per service, such as a "Residential Cleaning" page and a "Commercial Cleaning" page, each with the same calculator.
+
+The card also has a **Link anchor** box. Type a short name using lowercase letters, numbers, and dashes, such as `request-a-quote`. Once you've typed one, the box shows the exact link, such as `#request-a-quote`. Put that link on a button or in a sentence elsewhere on the page, and it scrolls straight to the calculator.
+
+**When to use it:** a "Get a quote" button in your header or on a service page that should take visitors straight to the calculator instead of to the top of the page.
+
 ---
 
 ## What Visitors See
@@ -319,6 +398,8 @@ After sending, visitors see one of these:
 - **Estimate shown on screen**: "Your estimated quote" with the price or range, your thank-you message, "This is an estimate — we'll confirm the final price with you.", and your response time.
 - **Estimate by email only**: your thank-you message, "Your estimate is on its way to" their email address, and your response time.
 - **Estimate not shown** (the default, or when no price could be worked out): your thank-you message and your response time.
+
+The response-time sentence appears only when **Promise a response time** is on. With **Just collect the request** chosen, visitors see the thank-you message and no price.
 
 Answers are kept if the visitor reloads the page or goes back and forth, until they close the browser tab.
 
@@ -389,6 +470,7 @@ The page has these cards:
 - **Contact**: **Name**, **Email** and **Phone** (click to write or call), **Received**, and **Calculator** (a link to it, or "(calculator deleted)").
 - **Computed estimate**: the calculated price, and **Customer saw:** either "the estimate" or "estimate hidden (thank-you message only)".
 - **Final quote**: where you set and send your price (below).
+- **Invoices**: when Invoices is on. It lists the invoices made from this quote and has a **Create invoice** button, prefilled with the customer and one line for your final quote (or the estimate if you haven't set one). All invoices for a quote, QuickBooks ones included, can't add up to more than the final quote. See [Invoices](/docs/invoices#create-an-invoice-from-a-quote).
 - **QuickBooks invoices**: only if you use QuickBooks invoicing. See [Invoices](/docs/invoices#deposit-and-final-invoices-from-a-quote).
 
 ### Sending a Final Quote
@@ -407,6 +489,90 @@ To record a price without emailing it, click **Save amount**. The inbox then sho
 
 ---
 
+## Money Split (Staff Only)
+
+A money split shows what a job pays out. Use it to see how a quote's price divides between you and a partner, such as a subcontractor you hand part of the job to. Your customers never see it.
+
+### Setting Up Internal Pricing
+
+In the calculator builder, the **Internal pricing (staff only)** card holds the split settings for that calculator:
+
+- **Partner name**: the person or company who does part of the job.
+- **Pricing tool link** (optional): a link to a pricing tool your staff use. Once a link is set, an **Open pricing tool** button appears.
+- **Preset cost lines**: the amounts that come up on every quote for this calculator. Each line says who gets paid, **you** or **the partner**. If the calculator has tabs, pick which tabs the line applies to.
+
+### Splitting a Quote
+
+Each quote has a **Money split** card. It lists the preset lines that match that quote's tab. Type in the amounts. The card then shows three totals: what the customer pays, what you pay the partner, and what you keep.
+
+You can add a line to a quote or remove one. Changes only affect that quote, not the calculator's preset lines.
+
+Two buttons save the split:
+
+- **Save split** saves the split for this quote.
+- **Save & use as final quote** saves the split and also puts the total into the **Final quote** amount. It doesn't email anything. To send the price to the customer, use the **Final quote** card (see [Sending a Final Quote](#sending-a-final-quote)).
+
+### Who Can See It
+
+Only Owners and Managers can see the money split. These are the same people who can open your quotes.
+
+Nothing in the money split is shown to customers. It doesn't appear on your site, in any email, or on an invoice. It's stored encrypted.
+
+---
+
+## Partner Rates (Staff Only)
+
+Use partner rates when a partner sets the price for part of your job, such as a long-distance carrier. You keep their price list inside the calculator, so staff can price a quote in a few clicks. Customers never see these prices. Only Owners and Managers can use them.
+
+### Turn On Partner Rates
+
+In the calculator builder, open the **Internal pricing (staff only)** card and turn on **Partner rates**. Then fill in:
+
+- **Partner's currency**: a three-letter code, such as CAD.
+- **Exchange rate**: how many US dollars one unit of that currency is worth, such as 1 CAD = 0.72 USD. Update it when the rate moves.
+- **Sizes**: the shipment sizes on the partner's list, such as "1 pallet" up to "53 ft truck".
+- **Transport line** and **Extras line**: the money split lines that receive the transport price and the extras total.
+- **From city**, **To city**, and the matching state or province: the questions that hold the customer's locations.
+
+Save the calculator. The card then shows **Manage partner rates**.
+
+### Manage Your Rates
+
+Click **Manage partner rates** to open the rates page.
+
+- **Search** for a route, or filter by **Direction**.
+- Click a route to change its cities or prices. Leave a size's price empty ("No price") if the partner doesn't price that size.
+- Each route and extra has a **Currency** box. **Calculator default** uses the sheet's currency, and **USD** is used as it is. A row in the sheet's currency converts at the exchange rate above, so one sheet can mix USD and CAD rows.
+- Click **Add route** or **Add extra**. Inside a row, **Delete route** or **Delete extra** removes it after you confirm.
+- For an extra, enter its **Group**, **Item**, and **Unit** (such as "box"), then choose **Priced by**: **One price** or **Job size**. With tabs, pick which ones offer it under **Offered on**.
+
+### Use Spreadsheets
+
+Export routes or extras as a spreadsheet file (CSV), edit them in Excel or Google Sheets, then import them again. Use **Export** and **Routes template** or **Extras template** to see the exact columns.
+
+The **Currency** column is optional. Write a three-letter code such as USD or CAD, or leave the cell blank to use the sheet's currency. Codes other than USD and the sheet's currency can't be converted, so those rows don't produce a price.
+
+1. Click **Import**, choose **Routes** or **Extras**, and pick your file.
+2. Read the preview: **New**, **Changes**, and **Removed**, plus any **Problems** with line numbers. Nothing changes yet.
+3. Click **Import routes** or **Import extras** to confirm.
+
+Any problem blocks the import, so fix those lines and choose the file again. Every size column must be present. A blank price cell means "no price" for that size.
+
+For routes, **Update and add** changes the routes in the file and adds new ones. **Replace all routes** removes any route not in the file. Extras imports replace the whole list, so export first if you want to keep the current one.
+
+### Price a Quote
+
+On a quote, the **Money split** card shows **Price from partner rates**.
+
+1. The From and To cities fill in from the customer's answers. Change them if needed. If there's no exact route, pick a nearby city from the suggestions.
+2. Pick the shipment size.
+3. Type a quantity next to any extras.
+4. Click the **Use for** button that names your transport line to fill its amount, and the one that names your extras line to fill the extras total.
+
+The amounts are converted with your exchange rate and stay editable. When you save the split, the line records what was priced: the route, the size, the rate, and the date.
+
+---
+
 ## Emails
 
 | Email | Who gets it | Subject | When |
@@ -415,11 +581,11 @@ To record a price without emailing it, click **Save amount**. The inbox then sho
 | **New Quote Request (owner)** | You | "New quote request — [calculator name]" | Every new request |
 | **Final Quote** | The customer | "Your quote from [your business name]", or "An update on your quote request — [your business name]" when you send without an amount | When you click **Send quote**, **Resend quote**, or **Send update** |
 
-- **Quote Request Received** thanks the visitor, repeats their answers, says when you'll get back to them, and includes the estimate only if you chose to show it. If they reply, the reply goes to your **Support email** (see [General Settings](/docs/general-settings#support-email)), or to the store owner's email if that's blank.
-- **New Quote Request (owner)** goes to the store owner's account email. It lists the contact details, estimate, and answers (but not your formula) and has a **View quote request** button. Reply to it to write straight to the visitor.
+- **Quote Request Received** thanks the visitor, repeats their answers, says when you'll get back to them (if you promise a response time), and includes the estimate only if you chose to show it. If they reply, the reply goes to your **Support email** (see [General Settings](/docs/general-settings#support-email)), or to the store owner's email if that's blank.
+- **New Quote Request (owner)** goes to the store owner's account email. It lists the contact details, estimate, and answers (but not your formula) and has a **View quote request** button. Reply to it to write straight to the visitor. On a lead-only calculator, the price reads **Quote personally**.
 - **Final Quote** carries your amount, your message, and a copy of their request. Replies go to your Support Email, or the owner's email if that's blank.
 
-You can preview these on the [Email Preview](/docs/email-preview) page under **Emails**. There you can also change the subject of **Quote Request Received** and **Final Quote**, and add your own intro text to **Quote Request Received**.
+You can preview these on the [Email Preview](/docs/email-preview) page under **Emails**. There you can also change the subject of **Quote Request Received** and **Final Quote**, and add your own intro text to **Quote Request Received**. A calculator can override the subject and intro of **Quote Request Received** for itself (see [After Submit](#the-after-submit-card)).
 
 ---
 
@@ -428,7 +594,7 @@ You can preview these on the [Email Preview](/docs/email-preview) page under **E
 | What | Limit |
 | ---- | ----- |
 | Calculator name | 120 characters |
-| Questions per calculator | 30 |
+| Questions per calculator | 50 |
 | Questions per screen | 8 |
 | Options per question | 2 to 12 (labels up to 80 characters) |
 | Question text / helper text | 200 / 500 characters |
@@ -438,6 +604,8 @@ You can preview these on the [Email Preview](/docs/email-preview) page under **E
 | Distance variables | 5 |
 | Range padding | 1% to 50% |
 | Response time | 1 to 14 business days |
+| Confirmation email subject / intro | 150 / 1,000 characters |
+| Link anchor | 64 characters, lowercase letters, numbers, and dashes |
 | Thank-you message | 500 characters |
 | Highest estimate or final quote | $1,000,000 |
 | Requests from one visitor | 5 every 15 minutes |
@@ -490,12 +658,14 @@ See [Feature Flags](/docs/feature-flags).
 
 **You can:**
 
-- Build as many calculators as you like, each with up to 30 questions of nine types
+- Build as many calculators as you like, each with up to 50 questions of nine types
 - Price answers with your own formula, including multipliers, discounts, minimums, and rounding
 - Measure the distance between two US ZIP codes and charge by the mile
+- Price part of a job from a partner's rate sheet, with partner add-ons and your own markup in the formula
 - Ask a first question that splits visitors into tabs, each with its own questions and formula
 - Show or hide questions based on earlier answers
-- Show visitors an exact estimate, a range, a running estimate, or no price at all
+- Show visitors an exact estimate, a range, a running estimate, or no price at all, or just collect the request for jobs you quote by hand
+- Open a calculator on a chosen tab on a given page, and link to it with a jump link such as `#request-a-quote`
 - Place a calculator on any page or blog post, or in a rich-text field in the Site Editor
 - Track every request with statuses, and email each customer a final quote
 

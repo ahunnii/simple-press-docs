@@ -36,7 +36,7 @@ Online checkout still runs on Stripe. Square handles only the register. See [Pay
 ## Connect Square
 
 1. Go to **Settings → Payments** and find the **Square** card.
-2. Click **Connect Square**. Square opens so you can sign in and approve access.
+2. Click **Connect Square**. Square opens so you can sign in and approve access. Do this in the same browser where you clicked the button. A different browser or device fails, and a second connect in another tab cancels the first.
 3. You return to SimplePress. The card shows **Connected** and your Square account ID.
 
 Connecting only starts the link. Sales that happened before you connected are not imported.
@@ -80,6 +80,8 @@ Linking doesn't change stock for past sales. An item sold before you linked it d
 
 Ring up sales on the register as you normally would. A register sale becomes an order when it was made on Square Point of Sale, Square for Retail, Square for Restaurants or a Square Terminal at your synced location, after you connected. Sales from Square Online, Invoices and Virtual Terminal are ignored.
 
+**Customized products** (a product with options, such as a chain with charms) need one more step. Ring up the base product and each add-on, such as each charm, as its own linked Square item, so each one's stock goes down. A sale of the base item alone only lowers the base item's stock.
+
 Each register sale:
 
 - is marked **In person** in the Orders list, and the customer is shown as **Walk-in (Square)**;
@@ -113,6 +115,10 @@ Refund a Square sale in Square, either on your register or in the Square Dashboa
 <Callout type="warning" title="Check stock after busy events">
 If you save a product while an in-person sale comes in, the stock number in the form can overwrite that sale's change. After a busy event, check the stock on the products you sold.
 </Callout>
+
+### Keep the last unit from selling twice
+
+In Square, turn on the setting that stops an item from selling when its stock reaches 0. Then the register can't sell the last unit after someone has already bought it online. If it sells twice anyway, SimplePress emails you a **Sold twice** notice. The notice names the product and the orders to check, so you can contact the customer or restock.
 
 ---
 

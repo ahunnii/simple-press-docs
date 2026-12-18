@@ -11,9 +11,17 @@ New to SimplePress? This page explains the words you'll run into in your admin a
 
 ## A
 
+### A record
+
+A DNS setting that points your domain at a server address, a set of numbers like 203.0.113.10. Your admin shows the address to use. See [Connect your domain](/docs/domain-guides).
+
 ### Abandoned checkout email
 
 An automatic email sent to a shopper who gave you their email address during checkout but didn't finish buying. It's off until you switch it on, and you can edit its wording. It carries an **Unsubscribe** link and your business mailing address, so it only sends once you've added a full address in **Settings → General**, and it isn't sent to anyone who has unsubscribed. See [Email Marketing](/docs/email-marketing#abandoned-checkout-emails).
+
+### Access (digital products)
+
+A buyer's right to use something digital they bought: to download a file, open a link, or see a code. It can be unlimited, or limited by a number of downloads or a number of days. You can turn it off or on for each item on an order, and refunds and lost disputes turn it off for you. See [Digital products](/docs/digital-products#access-settings).
 
 ### Admin
 
@@ -26,6 +34,10 @@ The terms every Owner accepts once, on the **One thing before you continue** scr
 ### Audience (email marketing)
 
 The group of people a campaign goes to. It always starts from customers who opted in to marketing emails, and you can narrow it to **All subscribers**, **Customers who've ordered**, **Subscribers who haven't ordered**, people who **bought specific products**, people who **haven't ordered in** a set number of days, or people who **signed up in the last** few days. The audience is worked out when the email goes out. See [Choosing who gets it](/docs/email-marketing#choosing-who-gets-it).
+
+### Automatic reminder (invoices)
+
+An email SimplePress sends your customer for you about an unpaid invoice: 3 days before it's due, on the due date, then weekly up to 3 times. It only applies to invoices you emailed, can be paused per invoice, and never sends more than one email in 24 hours. See [Automatic reminders](/docs/invoices#automatic-reminders).
 
 ---
 
@@ -51,9 +63,17 @@ The days and times you're open, shown on your contact page on most templates and
 
 A one-off email you write once and send to customers who opted in to marketing, such as an announcement or a newsletter. You can send it to everyone on your list or to a group, now or on a schedule. Every campaign you send is kept in a history with the results for each person. See [Email Marketing](/docs/email-marketing).
 
+### CNAME record
+
+A DNS setting that points one name at another name. SimplePress uses one to send `www.yourdomain` to `yourdomain`. See [Connect your domain](/docs/domain-guides).
+
 ### Closer prices
 
 Lower local delivery fees for customers who live nearest to you. You set up to three rings inside your delivery radius, such as "$3.00 within 10 miles", and anyone farther out pays the main delivery fee. See [Shipping](/docs/shipping#local-delivery).
+
+### Code pool
+
+The list of codes or license keys you add to a digital product that delivers codes. Each order uses one unused code, and the number of unused codes is the product's stock. A product with variants has one pool for each variant. See [Digital products](/docs/digital-products#codes-or-license-keys).
 
 ### Collapsible section
 
@@ -99,9 +119,21 @@ A login that lets a shopper see their past orders, save addresses, and manage su
 
 A way to pay that settles days later instead of right away, such as a bank debit. SimplePress supports these. The shopper sees a processing page, and the order appears once the money clears. See [Payments & Payouts](/docs/payments-and-payouts#bank-debits-and-other-delayed-payment-methods).
 
+### Design (email marketing)
+
+The frame around a marketing email: its header, card, headings and buttons. There are five: Classic, Banner, Letter, Bold and Editorial. You pick a store default in **Email style** and can change it for each campaign. Your colors, font and logo still apply. See [Email designs](/docs/email-marketing#email-designs).
+
+### Digital product
+
+A product with nothing to ship. The buyer gets a file, a private link, a code, or something you deliver yourself, right after they pay. See [Digital products](/docs/digital-products).
+
 ### Dispute (chargeback)
 
 When a customer asks their bank to reverse a card payment. Stripe holds the money while you respond with evidence. See [Disputes](/docs/payments-and-payouts#disputes).
+
+### DNS
+
+The system that tells the internet where your domain lives. You change it at the company where you bought your domain, by adding records such as an [A record](#a-record) or a [CNAME record](#cname-record). See [Connect your domain](/docs/domain-guides).
 
 ### Do-not-email list
 
@@ -111,9 +143,17 @@ SimplePress's memory of addresses that must not get your marketing emails or aba
 
 A one-time gift or tip a shopper sends through your store's donate page, by card through Stripe or through Venmo or Cash App. You can call it Donate, Tip or Support. See [Donations & tips](/docs/donations).
 
+### Donation form
+
+A donation form from another service, such as Donorbox, that you add under **Settings → Donations → Donation form**. It replaces the card form on your Donate page. Gifts made through it are tracked in that service, not in SimplePress. See [Use a Donorbox Form](/docs/donations#use-a-donorbox-form).
+
 ### Double opt-in
 
 A newsletter sign-up that needs a second step. When someone fills in a sign-up form on your site, SimplePress emails them a link, and they're only subscribed after they press **Confirm subscription**. Checking the box at checkout or turning on the switch in their account subscribes them straight away. See [Email Marketing](/docs/email-marketing).
+
+### Download link
+
+The private web address a buyer uses to reach their digital items for one order. Anyone who has it can use those downloads, so buyers shouldn't share it. You can copy it, email it again, or replace it from the order, and a replaced link stops working. See [Digital products](/docs/digital-products#managing-an-orders-access).
 
 ### Draft vs. published
 
@@ -181,7 +221,7 @@ Something you keep track of in stock that isn't necessarily a product you sell, 
 
 ### Invoice
 
-A bill you build and send to a customer outside the normal checkout, for services, wholesale, or a custom arrangement. See [Invoices](/docs/invoices).
+A bill you build and send to a customer outside the normal checkout, for services, wholesale, or a custom arrangement. Each invoice has a private link you can reset if it went to the wrong place, a PDF copy, and optional automatic reminders. See [Invoices](/docs/invoices).
 
 ---
 
@@ -323,6 +363,10 @@ The full-screen editor where you change your storefront's words, pictures, and s
 
 The admin area under **Website** where you set up things you configure once and rarely change. Its cards are **Brand & appearance** (template, accent color, logo, favicon), **Policies**, **Header & footer** (menu, footer links, tagline, social profiles), **FAQ** (see [FAQ](/docs/faq)), and **Banner & popup**. See [Brand & Appearance](/docs/storefront-and-branding).
 
+### Sign-up page
+
+A ready-made page at `/newsletter` on your store where anyone can join your email list. It's there whenever Email Marketing is on. See [Sign-up page](/docs/email-marketing#sign-up-page).
+
 ### Space (text editor)
 
 An empty gap you add between blocks from the **Insert elements** menu in the text editor, sized Small, Medium, or Large. It shows as a striped box while you edit and as plain space on your site. See [Text Editor](/docs/text-editor#adding-space).
@@ -390,6 +434,14 @@ YouTube videos shown on your site's Videos page, added one by one or pulled in a
 ---
 
 ## W
+
+### Web link (email marketing)
+
+The address of a web copy of a campaign you sent. Copy it from the campaign's page to share the email on social media or your site. The web copy has no unsubscribe link. See [Sharing a campaign](/docs/email-marketing#sharing-a-campaign-view-in-browser).
+
+### Welcome email
+
+An automatic email sent once to each new subscriber, right after they confirm a sign-up from your website form or sign-up page. It's off until you turn it on under **Email Marketing → Welcome email**. See [Welcome email](/docs/email-marketing#welcome-email).
 
 ### Wishlist
 

@@ -140,6 +140,8 @@ Every email about a subscription includes a **manage** link. It opens a page whe
 
 Manage links stay valid for about six months. If a link has expired, or the customer has lost the email, they can go to your store's `/subscriptions/manage` page, enter their email address, and click **Email me my subscription links**. They see "Check your email", and an email arrives with a fresh secure link for each of their subscriptions.
 
+Customers can always open the manage link from their emails and cancel, even if your store is suspended or closed.
+
 If you have turned Subscriptions off, the manage page says "Some options are temporarily unavailable — you can still update your card or cancel."
 
 ### In the Customer's Account
@@ -248,6 +250,7 @@ Every time a subscription is successfully charged — the first payment and each
 - It starts as **paid** and **unfulfilled**, ready for you to ship or hand over.
 - You receive a new order email titled "New subscription order #N — your store name", and the customer receives an order confirmation with their manage link.
 - Stock is reduced for each renewal order just like a normal sale, and you get your usual low-stock alert if it applies. See [Inventory Management](/docs/inventory-management).
+- A refund you make in the Stripe Dashboard right after a renewal is always recorded on the order.
 - You can refund a subscription order like any other order. Refunding an order does not cancel the subscription — cancel it separately if the customer wants to stop.
 
 The order records the price the customer actually paid, including shipping and, if you use automatic tax, the tax Stripe collected.
@@ -267,7 +270,7 @@ When a renewal charge fails (for example the card has expired):
 1. The subscription's status changes to **Past due**.
 2. The customer is emailed asking them to update their payment method, with a link to their manage page. You are also emailed so you know a renewal is failing.
 3. Stripe retries the charge. Each failed attempt sends the customer a new email.
-4. If a retry succeeds, the subscription returns to **Active** and the order is created as normal.
+4. If a retry succeeds, the subscription returns to **Active** and the order is created as normal. A late "payment failed" notice from Stripe that arrives after a successful retry doesn't change anything: it won't re-open a cancelled subscription or send an "update your card" email.
 5. If every retry fails and Stripe gives up, the subscription is cancelled and the reason reads "Ended by Stripe".
 
 The customer can fix a card problem at any time using **Update payment method** on their manage page. This stays available even if you have turned the Subscriptions feature off.

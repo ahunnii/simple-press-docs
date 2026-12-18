@@ -126,9 +126,29 @@ Place a test order shipping to an address in a state where you have a registrati
 | --- | --- |
 | Product checkout | Yes, when the switch is on. |
 | Subscriptions | Yes, when the switch is on. Each delivery is taxed. |
+| Digital products | Yes, when the switch is on, worked out from the buyer's billing address. See [Digital products](#digital-products). |
+| Digital orders paid another way | **Never.** No tax is collected on orders you mark as paid yourself. |
 | Donations | **Never.** A gift isn't a sale, so tax is never added even with the switch on. |
 | Invoices | Not by Stripe. Invoices use the **Default tax rate** in **Settings → Invoices**, which is a percentage you type in. See [Invoices](/docs/invoices). |
 | Manual orders | Not calculated for you. The order form has a **Tax** field where you type the amount. See [Orders](/docs/orders). |
+
+---
+
+## Digital products
+
+A digital item has no shipping address, so tax is worked out from the buyer's **billing address** instead. That's why checkout for an all-digital cart asks for a country and, in the United States, a ZIP code. A cart that mixes physical and digital items is taxed on the shipping address for the physical items.
+
+Each digital product has a **Tax category** in its **What do buyers get?** card: **General digital**, **eBook**, **Audio**, **Video**, **Digital images/art** or **Software**. SimplePress sends the matching tax code to Stripe. It only matters when automatic tax is on. Digital tax rules vary a lot by state, and some states don't tax digital goods at all.
+
+Orders on a store with no Stripe, where buyers pay another way and you click **Mark as paid**, collect no tax. If you owe tax on them, you work it out yourself.
+
+<Callout type="warn" title="Not tax advice">
+
+As on the rest of this page, this isn't tax advice. Ask a qualified tax professional which category fits what you sell and whether you owe tax on digital goods where your buyers live.
+
+</Callout>
+
+See [Digital products](/docs/digital-products#tax-on-digital-products).
 
 ---
 
@@ -159,7 +179,7 @@ If the switch is off, the Set aside card shows an alert, "Automatic tax is off",
 
 **Stripe Tax handles:**
 
-- Working out the right tax for each checkout from the customer's address and your registrations
+- Working out the right tax for each checkout from the customer's address and your registrations. It uses the shipping address for items that ship, and the billing address for digital items
 - Adding that tax to the order total
 - Reports of the tax collected in each location, in your Stripe Dashboard
 
